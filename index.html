@@ -2,9 +2,9 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="author" content="DIMONCHIK3D">
-<title>STAGE Studio v3.5</title>
+<title>STAGE Studio v3.6</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='26' rx='7' fill='%238b5cf6'/%3E%3Cpath d='M16 8l7 4v8l-7 4-7-4v-8z' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
 <style>
 :root{
@@ -584,20 +584,638 @@ kbd{display:inline-block;font-family:ui-monospace,Consolas,monospace;font-size:1
 @keyframes tOut{to{opacity:0;transform:translateX(34px)}}
 footer{margin-top:14px;padding:12px 15px;border:1px dashed var(--ln);border-radius:14px;font-size:11px;color:var(--mut);line-height:1.7;display:flex;justify-content:space-between;gap:11px;flex-wrap:wrap}
 footer b{color:var(--vio2)}footer a{color:var(--mag);text-decoration:none}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.mbar{display:none}
+.mnav{display:none}
+.hmb{display:none}
+.wpv{position:relative;height:56px;border-radius:10px;border:1px solid var(--ln2);overflow:hidden;margin-bottom:9px;background:#171030}
+.wpv canvas{display:block;width:100%;height:100%}
+.wpv .cap{position:absolute;left:6px;top:5px;font-size:8px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:var(--lav);background:rgba(10,7,22,.82);border:1px solid var(--ln);border-radius:99px;padding:1px 6px}
+.wsw{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin:-2px 0 9px}
+.wsw button{aspect-ratio:1;border-radius:6px;border:1.5px solid rgba(255,255,255,.18);cursor:pointer;padding:0;transition:.14s}
+.wsw button:hover{transform:scale(1.14);border-color:#fff}
+.ws.pfs{position:fixed!important;inset:0;z-index:150;width:100vw;height:100vh;height:100dvh;min-height:0;max-height:none;border:none;border-radius:0;margin:0;box-shadow:none}
+.ws.pfs .fsbar{display:flex}
+body.pfslock{overflow:hidden}
 @media (max-width:1150px){.pill.gh{display:none}.hnav{width:190px}}
-@media (max-width:900px){.brand small{display:none}.chipA .la{display:none}.hero h1{font-size:19px}.tsl input[type=range]{width:50px}.hr .lb2{display:none}.bm{display:none}
-.hbody{flex-direction:column}.hnav{width:auto;border-right:none;border-bottom:1px solid var(--ln);display:flex;gap:5px;overflow-x:auto;padding:8px}
-.hnav button{width:auto;white-space:nowrap;margin:0}.hnav .hsep{display:none}}
-@media (max-height:720px){.trk{height:58px}#axes{width:70px;height:70px}.pod .cap{display:none}.tools{max-height:30vh}}
+@media (max-height:720px) and (min-width:900px){.trk{height:58px}#axes{width:70px;height:70px}.pod .cap{display:none}.tools{max-height:30vh}}
+@media (max-width:899.98px){
+:root{--hh:52px}
+.aur{filter:blur(64px)}
+.a1{width:96vw;height:96vw;left:-38vw;top:-34vw}
+.a2{width:78vw;height:78vw;right:-32vw;top:6vh}
+.a3{display:none}
+.grain{opacity:.03}
+header{height:var(--hh);gap:8px;padding:0 max(10px,env(safe-area-inset-right)) 0 max(10px,env(safe-area-inset-left))}
+.brand{gap:8px;font-size:12px;letter-spacing:1.1px}
+.brand small{display:none}
+.brand svg{width:24px;height:24px}
+.ver{display:none}
+.hr{gap:5px}
+.hr .lang,.hr .chipA,.hr .lb2,#hHelp,#hShader,#hAnim{display:none}
+.hmb{display:inline-flex}
+.hr .btn{padding:8px 10px;font-size:13px;min-width:38px;justify-content:center}
+.mnav{position:fixed;left:0;right:0;top:var(--hh);z-index:79;flex-direction:column;gap:9px;padding:12px max(12px,env(safe-area-inset-right)) 14px max(12px,env(safe-area-inset-left));background:rgba(9,6,20,.985);backdrop-filter:blur(14px);border-bottom:1px solid var(--ln2);box-shadow:0 20px 46px rgba(0,0,0,.66);max-height:calc(100vh - var(--hh));max-height:calc(100svh - var(--hh));overflow-y:auto;overscroll-behavior:contain}
+.mnav.on{display:flex}
+.mnav .mrow{display:flex;gap:6px;flex-wrap:wrap}
+.mnav .mrow .btn{flex:1 1 44%;padding:11px 10px;font-size:12.5px}
+.mnav .mrow2{align-items:center;justify-content:space-between;flex-wrap:nowrap}
+.mnav .lang{flex:none}
+.mnav .lang button{padding:8px 13px;font-size:12px}
+.mnav .chipA{flex:none;font-size:11px;padding:8px 12px}
+main{padding:calc(var(--hh) + 12px) 10px calc(34px + env(safe-area-inset-bottom))}
+.hero{margin-bottom:10px;gap:10px;align-items:stretch}
+.hero h1{font-size:19px;line-height:1.18}
+.hero p{font-size:12px;line-height:1.55;margin-top:6px}
+.tags{gap:4px;margin-top:8px}
+.tags i{font-size:8.5px;padding:2px 6px}
+.launch{width:100%;flex-wrap:nowrap;overflow-x:auto;gap:6px;padding-bottom:5px;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
+.lchip{flex:none;scroll-snap-align:start;font-size:11px;padding:8px 12px}
+.ws{border-radius:14px;min-height:0;height:auto;box-shadow:0 14px 40px rgba(0,0,0,.5)}
+.ws.mob{overflow:visible}
+.vp{position:relative;display:flex;align-items:center;justify-content:center;height:auto;aspect-ratio:var(--ar,1.7778);max-height:min(70vh,620px);max-height:min(70svh,620px);min-height:190px;overflow:hidden;background:#070412}
+.ws.mob .vp{position:relative;height:auto}
+.hud{left:8px;top:8px;right:8px;max-width:none;gap:4px}
+.hud span{font-size:9px;padding:3px 7px}
+#hudMode,#hudEnv,#hudAsp,#hudProj,#hudSel{display:none}
+.ws.mob .dock{display:block;position:relative;z-index:20;padding:0 0 12px;background:linear-gradient(180deg,#1b1436,#120c26);border-top:1px solid var(--ln)}
+.mbar{display:flex;align-items:center;gap:8px;padding:11px 10px 0;flex-wrap:wrap}
+.mbar #axes{position:static;left:auto;top:auto;width:60px;height:60px;flex:none;border-radius:12px}
+.mbar .rail{position:static;right:auto;bottom:auto;flex:1 1 210px;min-width:0;flex-direction:row;align-items:stretch;gap:8px}
+.mbar .bm{position:static;left:auto;top:auto;display:flex;flex-wrap:nowrap;overflow-x:auto;gap:5px;max-width:none;width:100%;order:5;padding-bottom:3px;overscroll-behavior-x:contain}
+.mbar .bm[hidden]{display:none}
+.mbar .bm button{flex:none;width:30px;height:26px;font-size:11px}
+.ws.mob .pod{width:auto;flex:1 1 0;min-width:0;flex-direction:row;align-items:center;gap:6px;padding:6px 8px;border-radius:11px}
+.ws.mob .pod .cap{display:none;order:0}
+.ws.mob .pod button{width:27px;height:25px;flex:none;font-size:13px}
+.ws.mob .pod button.tiny{width:auto;padding:0 8px;height:25px;font-size:9.5px;order:5}
+.ws.mob .pod .trk{width:auto;flex:1 1 26px;min-width:26px;height:12px;cursor:ew-resize;order:2}
+.ws.mob .pod .fil{left:0;top:0;bottom:0;right:auto;width:0;height:100%;background:linear-gradient(90deg,var(--deep),var(--mag))}
+.ws.mob .pod .thb{top:50%;left:0;width:10px;height:20px;margin-left:-5px;margin-top:-10px}
+.ws.mob .pod .pvl{min-width:42px;text-align:right;font-size:9.5px;order:4}
+.ws.mob #hIn,.ws.mob #zIn{order:1}
+.ws.mob #hOut,.ws.mob #zOut{order:3}
+.ws.mob .dockbar{position:static;left:auto;bottom:auto;max-width:none;flex-wrap:nowrap;overflow-x:auto;gap:6px;padding:11px 10px;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.ws.mob .dockbar .pill{flex:none;font-size:11px;padding:9px 12px}
+.ws.mob .pill.gh{display:none}
+.ws.mob .tools{position:static;left:auto;bottom:auto;width:auto;max-height:none;margin:0 10px 11px;padding:10px;border-radius:12px;overflow:visible}
+.ws.mob .trow{gap:5px}
+.ws.mob .tsl{flex:1 1 148px}
+.ws.mob .tsl input[type=range]{width:auto;flex:1;min-width:40px}
+.ws.mob .tsel{flex:1 1 128px;max-width:none}
+.ws.mob .vb{padding:9px 12px;font-size:11.5px}
+.win.mob{position:static;width:auto!important;margin:0 10px 11px;animation:none;border-radius:13px}
+.win.mob .wh{cursor:default;padding:11px 10px}
+.win.mob .wh h3{font-size:11.5px}
+.win.mob .wh button{width:29px;height:29px;font-size:13px}
+.win.mob .wr{display:none}
+.win.mob .wb{padding:11px;max-height:none!important;overflow:visible}
+.ws.mob input[type=text],.ws.mob input[type=number],.ws.mob input[type=search],.ws.mob select,.sheet input[type=text],.sheet input[type=number],.sheet input[type=search],.sheet select,.modal input,.modal select{font-size:16px;padding:9px 10px}
+.ws.mob .shot .sd{width:66px}
+.ws.mob .shot .sd input{padding:6px 4px;text-align:center}
+.ws.mob .r6{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ws.mob .ar{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ws.mob .eg{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ws.mob .pg{grid-template-columns:1fr}
+.ws.mob .btn{padding:9px 12px;font-size:12px}
+.ws.mob .acts .btn{flex:1 1 96px}
+.ws.mob .sw{width:44px;height:25px}
+.ws.mob .kn::after{width:17px;height:17px}
+.ws.mob .sw input:checked+.kn::after{left:22px}
+.ws.mob .lbl{font-size:11.5px}
+.ws.mob .gt{font-size:10px}
+.scrim{padding:0;align-items:flex-end}
+.sheet,.sheet.sm{width:100vw;max-width:100vw;max-height:92vh;max-height:92svh;border-radius:18px 18px 0 0;border-bottom:none}
+.shead{padding:13px 14px;gap:9px;flex-wrap:wrap}
+.shead .hi{width:32px;height:32px;font-size:16px;border-radius:10px}
+.shead h2{font-size:14.5px}
+.shead p{font-size:10.5px}
+.hbody{flex-direction:column}
+.hnav{width:auto;flex:none;border-right:none;border-bottom:1px solid var(--ln);display:flex;gap:5px;overflow-x:auto;padding:8px;overscroll-behavior-x:contain}
+.hnav button{width:auto;flex:none;white-space:nowrap;margin:0}
+.hnav .hsep{display:none}
+.hsec{padding:14px 13px 24px}
+.hhero{padding:14px}
+.hhero h3{font-size:18px}
+.hhero p{font-size:12px}
+.hgrid{grid-template-columns:1fr;gap:10px}
+.hstats{gap:6px}
+.hstat{min-width:76px;padding:7px 10px}
+.sbody{padding:14px}
+.sfoot{padding:12px 14px calc(12px + env(safe-area-inset-bottom))}
+.sfoot .btn{flex:1 1 120px}
+.ov{padding:0;align-items:flex-end}
+.modal{width:100vw;max-height:92vh;max-height:92svh;border-radius:18px 18px 0 0;padding:16px 14px calc(18px + env(safe-area-inset-bottom))}
+.ma .btn{flex:1 1 120px}
+#toasts{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:none}
+.toast{font-size:12px;padding:10px 12px}
+footer{font-size:10.5px;padding:11px 12px;flex-direction:column;gap:6px;margin-bottom:env(safe-area-inset-bottom)}
+.fsbar{max-width:calc(100% - 20px);left:10px;right:10px;top:8px;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain}
+.ws.pfs .hud,.ws:fullscreen .hud,.ws:-webkit-full-screen .hud{max-width:none;top:46px}
+.ws.mob.pfs,.ws.mob:fullscreen,.ws.mob:-webkit-full-screen{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.ws.mob.pfs .vp,.ws.mob:fullscreen .vp,.ws.mob:-webkit-full-screen .vp{position:sticky;top:0;z-index:6;height:52vh;height:52svh;aspect-ratio:auto;max-height:none;min-height:0;border-bottom:1px solid var(--ln)}
+.ws.mob.pfs .dock{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+.launch::-webkit-scrollbar,.mnav::-webkit-scrollbar,.hnav::-webkit-scrollbar,.fsbar::-webkit-scrollbar,.ws.mob .dockbar::-webkit-scrollbar,.mbar .bm::-webkit-scrollbar{width:6px;height:6px}
+.launch::-webkit-scrollbar-track,.mnav::-webkit-scrollbar-track,.hnav::-webkit-scrollbar-track,.fsbar::-webkit-scrollbar-track,.ws.mob .dockbar::-webkit-scrollbar-track,.mbar .bm::-webkit-scrollbar-track{background:rgba(20,14,38,.92);border-radius:8px}
+.launch::-webkit-scrollbar-thumb,.mnav::-webkit-scrollbar-thumb,.hnav::-webkit-scrollbar-thumb,.fsbar::-webkit-scrollbar-thumb,.ws.mob .dockbar::-webkit-scrollbar-thumb,.mbar .bm::-webkit-scrollbar-thumb{background:linear-gradient(90deg,var(--vio2),var(--mag));border-radius:8px;border:none}
+.launch::-webkit-scrollbar-thumb:hover,.mnav::-webkit-scrollbar-thumb:hover,.ws.mob .dockbar::-webkit-scrollbar-thumb:hover{background:linear-gradient(90deg,var(--mag),var(--cyan))}
+}
+
+/* Responsive hardening: keep the desktop workspace intact and make the phone layout truly fluid. */
+@media (max-width:899.98px){
+  :root{--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--stage-vh:100vh}
+  html,body{width:100%;min-width:0;max-width:100%;overflow-x:hidden}
+  body{min-height:100%;overscroll-behavior-x:none}
+  header{height:calc(var(--hh) + var(--sat));padding-top:var(--sat)}
+  .mnav{top:calc(var(--hh) + var(--sat));max-height:calc(var(--stage-vh) - var(--hh) - var(--sat));padding-bottom:calc(14px + var(--sab))}
+  main{width:100%;max-width:100%;min-width:0;padding:calc(var(--hh) + var(--sat) + 12px) 10px calc(30px + var(--sab))}
+  .hero,.hero>div,.launch,.ws,.dock,.mbar,.tools,.trow,.win,.wb{min-width:0;max-width:100%}
+  .hero h1,.hero p,footer,.tags{overflow-wrap:anywhere}
+  .ws{width:100%;margin-inline:0}
+  .ws.mob .vp{width:100%;height:auto;aspect-ratio:var(--ar,1.7778);max-height:min(calc(var(--stage-vh)*.62),560px);min-height:clamp(170px,42vw,250px);overflow:hidden}
+  .ws.mob .stage{max-width:100%;max-height:100%;flex:none}
+  .ws.mob .stage canvas{max-width:100%;max-height:100%}
+  .ws.mob .dock{width:100%;max-width:100%;padding:0 0 calc(10px + var(--sab));overflow:visible}
+  .ws.mob .mbar{width:100%;padding:10px 9px 0;gap:7px;align-items:center}
+  .ws.mob .mbar #axes{width:54px;height:54px}
+  .ws.mob .mbar .rail{flex:1 1 100%;width:100%;min-width:0;max-width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:6px}
+  .ws.mob .pod{width:100%;flex:1 1 auto;min-width:0;max-width:100%;padding:5px 6px;gap:4px;flex-direction:row;align-items:center}
+  .ws.mob .pod .trk{min-width:24px;touch-action:pan-y}
+  .ws.mob .pod .pvl{min-width:37px;font-size:9px}
+  .ws.mob .mbar .bm{max-width:100%;min-width:0}
+  .ws.mob .dockbar{width:100%;max-width:100%;min-width:0;padding:10px 9px;scrollbar-width:thin}
+  .ws.mob .tools{width:auto;max-width:calc(100% - 18px);min-width:0;margin:0 9px 10px;padding:9px;overflow:visible}
+  .ws.mob .trow{width:100%;min-width:0;align-items:stretch}
+  .ws.mob .trow>*{min-width:0;max-width:100%}
+  .ws.mob .trow .tlab{flex:0 0 100%}
+  .ws.mob .tsl{flex:1 1 145px;min-width:0;max-width:100%;gap:5px;padding:5px 7px}
+  .ws.mob .tsl label{max-width:38%;overflow:hidden;text-overflow:ellipsis}
+  .ws.mob .tsl input[type=range]{width:1%;min-width:42px;max-width:none;flex:1 1 auto;touch-action:pan-y}
+  .ws.mob .tsl b{min-width:30px;font-size:9px}
+  .ws.mob .tsel{flex:1 1 125px;width:auto;min-width:0;max-width:100%}
+  .win.mob{width:auto!important;max-width:calc(100% - 18px);min-width:0;margin:0 9px 10px;overflow:hidden}
+  .win.mob .wb{width:100%;min-width:0;max-width:100%;overflow-x:hidden;overflow-y:visible;overflow-wrap:anywhere}
+  .win.mob .wb>*{min-width:0;max-width:100%}
+  .win.mob input[type=range]{width:100%;min-width:0;touch-action:pan-y}
+  .win.mob .r6{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .win.mob .ar{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .win.mob .eg{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .win.mob .pg{grid-template-columns:minmax(0,1fr)}
+  .win.mob img,.win.mob video,.win.mob canvas,.win.mob svg{max-width:100%}
+  .scrim,.ov{padding:0;align-items:flex-end}
+  .sheet,.sheet.sm,.modal{width:100%;max-width:100%;max-height:calc(var(--stage-vh) - 8px);border-radius:18px 18px 0 0;margin:0;padding-bottom:calc(16px + var(--sab))}
+  .sbody,.hsec,.hmain{min-width:0;max-width:100%;overflow-wrap:anywhere}
+  .sfoot{padding-bottom:calc(12px + var(--sab))}
+  #toasts{bottom:calc(10px + var(--sab))}
+  .fsbar{top:calc(var(--sat) + 8px)}
+  .ws.mob.pfs .vp,.ws.mob:fullscreen .vp,.ws.mob:-webkit-full-screen .vp{height:52vh;height:min(52svh,calc(var(--stage-vh)*.52));max-height:none;min-height:0}
+}
+@media (max-width:380px){
+  .brand{font-size:11px;letter-spacing:.7px}
+  .hr .btn{min-width:34px;padding:7px 8px}
+  main{padding-left:7px;padding-right:7px}
+  .ws.mob .mbar #axes{width:48px;height:48px}
+  .ws.mob .mbar .rail{grid-template-columns:minmax(0,1fr)}
+  .ws.mob .pod button{width:26px;height:25px}
+  .ws.mob .pod button.tiny{padding:0 5px;font-size:8.5px}
+  .ws.mob .pod .pvl{min-width:32px;font-size:8.5px}
+  .ws.mob .tsl{flex-basis:130px}
+}
+@media (orientation:landscape) and (max-width:899.98px){
+  .ws.mob .vp{max-height:calc(var(--stage-vh)*.72);min-height:150px}
+  .ws.mob .mbar{padding-top:7px}
+}
+
+/* Phone landscape: retain the desktop workspace arrangement and use the full wide viewport. */
+@media (pointer:coarse) and (orientation:landscape) and (max-width:899.98px){
+  html,body{width:100%;height:100%;overflow:hidden}
+  header{height:48px;min-height:48px;padding-top:env(safe-area-inset-top,0px)}
+  main{height:calc(100dvh - 48px);min-height:0;padding:8px 8px 8px;overflow:hidden}
+  .hero{display:none}
+  .launch{display:none}
+  .ws{height:100%;min-height:0;max-height:none;border-radius:10px}
+  .ws .vp{position:absolute;inset:0;height:100%;max-height:none;min-height:0;aspect-ratio:auto}
+  .ws .stage{max-width:100%;max-height:100%}
+  .ws .stage canvas{max-width:100%;max-height:100%}
+  .ws .dock{display:contents}
+  .ws .dockbar{max-width:calc(100% - 92px)}
+}
+#phoneWelcome{position:fixed;inset:0;z-index:10000;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(5,3,14,.88);backdrop-filter:blur(14px)}
+#phoneWelcome.show{display:flex}
+#phoneWelcome .pw-card{width:min(440px,100%);padding:22px;border:1px solid rgba(192,132,252,.45);border-radius:18px;background:linear-gradient(145deg,#21143b,#100b20);box-shadow:0 24px 80px rgba(0,0,0,.65);color:#f5efff;text-align:center}
+#phoneWelcome .pw-icon{font-size:34px;margin-bottom:8px}
+#phoneWelcome h2{font-size:18px;margin:0 0 10px}
+#phoneWelcome p{font-size:13px;line-height:1.55;color:#c9bddf;margin:8px 0}
+#phoneWelcome .pw-note{color:#f0abfc;font-weight:700}
+#phoneWelcome button{margin-top:12px;width:100%;padding:12px 16px;border:0;border-radius:11px;background:linear-gradient(110deg,#7c3aed,#c026d3);color:white;font:inherit;font-weight:800;font-size:14px;cursor:pointer}
+@media (orientation:landscape) and (max-width:899.98px){#phoneWelcome .pw-card{max-width:390px;padding:16px}#phoneWelcome .pw-icon{font-size:27px}}
+
+
+/* v3.6.1: stable touch-device landscape layout, scroll recovery and compact scene controls. */
+@media (pointer:coarse) and (orientation:landscape) and (max-width:899.98px){
+  html,body{
+    width:100%;min-width:0;max-width:100%;height:auto;min-height:100%;
+    overflow-x:hidden!important;overflow-y:auto!important;
+    overscroll-behavior-y:auto!important;-webkit-overflow-scrolling:touch;
+  }
+  body{touch-action:pan-y;}
+  header{display:none!important}
+  .mnav{top:0;max-height:var(--stage-vh);}
+  main{
+    display:block;width:100%;height:auto;min-height:var(--stage-vh);max-height:none;
+    margin:0;padding:6px 7px calc(22px + env(safe-area-inset-bottom,0px));
+    overflow:visible!important;touch-action:pan-y;
+  }
+  .hero,.launch{display:none!important}
+  .ws,.ws.mob{
+    position:relative;width:100%;height:auto;min-height:0;max-height:none;
+    margin:0;border-radius:10px;overflow:visible;
+  }
+  .ws.mob .vp{
+    position:relative!important;inset:auto!important;display:flex;
+    width:100%;height:clamp(210px,62svh,440px)!important;
+    min-height:210px!important;max-height:none!important;aspect-ratio:auto;
+    overflow:hidden;background:#070412;touch-action:none;
+  }
+  .ws.mob .stage{max-width:100%;max-height:100%;flex:none;}
+  .ws.mob .stage canvas{max-width:100%;max-height:100%;}
+  .ws.mob .hud{top:6px;left:7px;right:7px;}
+  /* Keep the XYZ widget and both vertical sliders together, with the sliders immediately to its right. */
+  .ws.mob .dock{display:block;width:100%;padding:0 0 8px;overflow:visible;}
+  .ws.mob .mbar{
+    display:flex;width:100%;min-height:76px;flex-wrap:nowrap;align-items:center;
+    justify-content:flex-start;gap:8px;padding:7px 8px 3px;overflow:visible;
+  }
+  .ws.mob .mbar #axes{position:static;flex:0 0 62px;width:62px;height:62px;}
+  .ws.mob .mbar .rail{
+    position:static;display:flex;flex:0 0 auto;width:auto;max-width:none;min-width:0;
+    flex-direction:row;align-items:stretch;justify-content:flex-start;gap:7px;
+  }
+  .ws.mob .mbar .rail .pod{
+    display:flex;flex:0 0 48px;width:48px;min-width:48px;max-width:48px;
+    min-height:0;flex-direction:column;align-items:center;justify-content:center;
+    gap:3px;padding:4px 3px;border-radius:9px;
+  }
+  .ws.mob .mbar .rail .pod .cap{display:block;font-size:7px;line-height:1;white-space:nowrap;}
+  .ws.mob .mbar .rail .pod .trk{width:10px;min-width:10px;height:48px;flex:none;touch-action:none;}
+  .ws.mob .mbar .rail .pod button{width:28px;height:19px;flex:none;}
+  .ws.mob .mbar .rail .pod button.tiny{height:16px;padding:0 3px;font-size:7px;}
+  .ws.mob .mbar .rail .pod .pvl{min-width:0;width:100%;font-size:8px;text-align:center;}
+  .ws.mob .mbar .bm{order:5;flex:1 1 auto;width:auto;min-width:0;max-width:none;margin-left:auto;}
+  .ws.mob .mbar .bm button{width:27px;height:24px;}
+  /* Lower the scene action strip so it no longer crowds the top of the work area. */
+  .ws.mob .dockbar{position:relative;left:auto;right:auto;bottom:auto;top:auto;
+    width:100%;max-width:100%;margin:2px 0 0;padding:6px 8px 8px;}
+  .ws.mob .tools{position:relative;left:auto;right:auto;bottom:auto;top:auto;
+    width:auto;max-width:calc(100% - 14px);margin:5px 7px 8px;}
+  .win.mob{position:relative;width:auto!important;max-width:calc(100% - 14px);
+    margin:0 7px 8px;}
+  .ws.mob .dockbar,.ws.mob .tools,.win.mob{touch-action:pan-y;}
+  .ws.mob .dockbar{scrollbar-width:thin;-webkit-overflow-scrolling:touch;}
+  /* A fullscreen stage must not retain stale dimensions after rotating in or out. */
+  .ws.mob:fullscreen,.ws.mob:-webkit-full-screen{width:100%;height:100%;min-height:100%;overflow:auto;}
+  .ws.mob:fullscreen .vp,.ws.mob:-webkit-full-screen .vp{height:clamp(210px,62svh,440px)!important;}
+}
+
+
+/* Mobile slider controls: XYZ stays on the left; height and zoom are horizontal tracks on its right. */
+@media (max-width:899.98px) and (pointer:coarse){
+  .ws.mob .mbar{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:7px!important;}
+  .ws.mob .mbar #axes{flex:0 0 50px!important;width:50px!important;height:50px!important;}
+  .ws.mob .mbar .rail{display:flex!important;flex:1 1 0!important;width:auto!important;min-width:0!important;max-width:none!important;flex-direction:column!important;gap:5px!important;}
+  .ws.mob .mbar .rail .pod{display:flex!important;flex:1 1 0!important;width:100%!important;min-width:0!important;max-width:none!important;min-height:27px!important;height:30px!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:5px!important;padding:3px 5px!important;}
+  .ws.mob .mbar .rail .pod .cap{display:none!important;}
+  .ws.mob .mbar .rail .pod .trk{display:block!important;position:relative!important;flex:1 1 auto!important;width:auto!important;min-width:24px!important;height:10px!important;min-height:10px!important;touch-action:none!important;cursor:ew-resize!important;}
+  .ws.mob .mbar .rail .pod .fil{left:0!important;right:auto!important;top:0!important;bottom:0!important;height:100%!important;border-radius:8px!important;background:linear-gradient(90deg,var(--deep),var(--mag))!important;}
+  .ws.mob .mbar .rail .pod .thb{top:50%!important;left:0;width:10px!important;height:18px!important;margin-left:-5px!important;margin-top:-9px!important;}
+  .ws.mob .mbar .rail .pod button{flex:0 0 25px!important;width:25px!important;height:22px!important;}
+  .ws.mob .mbar .rail .pod button.tiny{flex:0 0 auto!important;width:auto!important;height:20px!important;padding:0 5px!important;font-size:8px!important;}
+  .ws.mob .mbar .rail .pod .pvl{flex:0 0 42px!important;width:42px!important;min-width:42px!important;font-size:9px!important;text-align:right!important;}
+}
+@media (max-width:899.98px) and (pointer:coarse) and (max-width:380px){
+  .ws.mob .mbar #axes{flex-basis:44px!important;width:44px!important;height:44px!important;}
+  .ws.mob .mbar .rail .pod{gap:3px!important;padding-inline:3px!important;}
+  .ws.mob .mbar .rail .pod .pvl{flex-basis:36px!important;width:36px!important;min-width:36px!important;}
+  .ws.mob .mbar .rail .pod button{flex-basis:22px!important;width:22px!important;}
+}
+
+/* Final mobile layout correction: keep view presets separate from sliders in portrait;
+   give the 3D viewport the first full screen in landscape and put controls below it. */
+@media (max-width:899.98px) and (pointer:coarse) and (orientation:portrait){
+  html,body{overflow-x:hidden!important;overflow-y:auto!important;}
+  .ws.mob .vp{height:clamp(300px,56svh,560px)!important;min-height:300px!important;}
+  .ws.mob .mbar{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:8px!important;padding:8px!important;}
+  .ws.mob .mbar #axes{position:static!important;flex:0 0 52px!important;width:52px!important;height:52px!important;}
+  .ws.mob .mbar .rail{position:static!important;display:flex!important;flex:1 1 calc(100% - 68px)!important;width:auto!important;min-width:0!important;max-width:none!important;flex-direction:column!important;gap:7px!important;}
+  .ws.mob .mbar .rail .pod{display:flex!important;flex:0 0 34px!important;width:100%!important;min-width:0!important;max-width:none!important;height:34px!important;min-height:34px!important;flex-direction:row!important;align-items:center!important;gap:7px!important;padding:4px 7px!important;}
+  .ws.mob .mbar .rail .pod .cap{display:block!important;flex:0 0 48px!important;font-size:9px!important;white-space:nowrap!important;}
+  .ws.mob .mbar .rail .pod .trk{display:block!important;position:relative!important;flex:1 1 auto!important;width:auto!important;min-width:60px!important;height:12px!important;min-height:12px!important;touch-action:none!important;}
+  .ws.mob .mbar .rail .pod .fil{left:0!important;right:auto!important;top:0!important;bottom:0!important;width:auto!important;height:100%!important;}
+  .ws.mob .mbar .rail .pod .thb{top:50%!important;left:0!important;width:12px!important;height:20px!important;margin:-10px 0 0 -6px!important;}
+  .ws.mob .mbar .rail .pod .pvl{flex:0 0 42px!important;width:42px!important;min-width:42px!important;font-size:9px!important;}
+  .ws.mob .mbar .bm{position:static!important;order:5!important;flex:1 0 100%!important;width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important;display:flex!important;flex-wrap:wrap!important;justify-content:flex-start!important;gap:5px!important;}
+  .ws.mob .mbar .bm button{flex:0 0 auto!important;}
+}
+@media (max-width:899.98px) and (pointer:coarse) and (orientation:landscape){
+  html,body{width:100%;height:auto!important;min-height:100%;overflow-x:hidden!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch;}
+  header{display:none!important;}
+  main{display:block!important;height:auto!important;min-height:0!important;max-height:none!important;margin:0!important;padding:0 0 calc(24px + env(safe-area-inset-bottom,0px))!important;overflow:visible!important;}
+  .hero,.launch{display:none!important;}
+  .ws.mob{position:relative!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;margin:0!important;border-radius:0!important;overflow:visible!important;}
+  .ws.mob .vp{position:relative!important;inset:auto!important;display:flex!important;width:100%!important;height:100svh!important;min-height:100svh!important;max-height:none!important;margin:0!important;overflow:hidden!important;}
+  .ws.mob .stage{width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;}
+  .ws.mob .stage canvas{width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;}
+  .ws.mob .dock{display:block!important;width:100%!important;padding:8px 0!important;overflow:visible!important;}
+  .ws.mob .mbar{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;width:100%!important;min-height:72px!important;}
+  .ws.mob .mbar .bm{position:static!important;flex:1 1 auto!important;min-width:0!important;max-width:none!important;margin-left:auto!important;}
+  .ws.mob .dockbar,.ws.mob .tools,.win.mob{position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;}
+  .ws.mob .dockbar{margin-top:8px!important;}
+  .ws.mob:fullscreen,.ws.mob:-webkit-full-screen{width:100%!important;height:auto!important;min-height:0!important;overflow:visible!important;}
+  .ws.mob:fullscreen .vp,.ws.mob:-webkit-full-screen .vp{height:100svh!important;min-height:100svh!important;}
+}
+
+
+/* Mobile workspace: desktop-like floating windows and compact scene overlays. */
+@media (max-width:899.98px) and (pointer:coarse){
+  .ws.mob{position:relative;overflow:hidden;isolation:isolate}
+  .ws.mob .vp{position:relative!important;overflow:hidden!important}
+  .ws.mob .mbar{position:absolute!important;z-index:15;left:6px;right:6px;top:6px;width:auto!important;padding:0!important;margin:0!important;display:flex!important;flex-wrap:nowrap!important;align-items:flex-start!important;gap:6px!important;pointer-events:none}
+  .ws.mob .mbar>*{pointer-events:auto}
+  .ws.mob .mbar #axes{width:42px!important;height:42px!important;flex:0 0 42px!important;border-radius:9px!important}
+  .ws.mob .mbar .rail{display:flex!important;flex:1 1 auto!important;min-width:0!important;max-width:270px!important;flex-direction:column!important;gap:4px!important}
+  .ws.mob .mbar .rail .pod{height:25px!important;min-height:25px!important;padding:2px 5px!important;gap:4px!important;background:rgba(9,6,20,.82)!important;border-radius:7px!important}
+  .ws.mob .mbar .rail .pod .cap{display:none!important}
+  .ws.mob .mbar .rail .pod .pvl{font-size:8px!important;flex-basis:32px!important;width:32px!important;min-width:32px!important}
+  .ws.mob .mbar .rail .pod button{width:20px!important;height:19px!important;font-size:10px!important}
+  .ws.mob .mbar .rail .pod .trk{min-width:30px!important;height:8px!important}
+  .ws.mob .mbar .bm{display:none!important}
+  .ws.mob .dockbar{position:absolute!important;z-index:40;left:5px!important;right:5px!important;bottom:5px!important;width:auto!important;max-width:none!important;margin:0!important;padding:4px!important;gap:4px!important;display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;border:1px solid var(--ln2);border-radius:9px;background:rgba(8,5,18,.9);backdrop-filter:blur(12px)}
+  .ws.mob .dockbar .pill{font-size:9px!important;padding:5px 7px!important;border-radius:7px!important;min-height:25px!important}
+  .ws.mob .dockbar .cnt,.ws.mob .dockbar .gh{display:none!important}
+  .ws.mob .tools{position:absolute!important;z-index:39;left:5px!important;right:5px!important;bottom:39px!important;width:auto!important;max-width:none!important;max-height:min(42%,260px)!important;margin:0!important;padding:6px!important;gap:4px!important;overflow:auto!important;border-radius:9px!important;background:rgba(8,5,18,.94)!important}
+  .ws.mob .tools .trow{gap:4px!important}
+  .ws.mob .tools .tlab{font-size:7px!important;margin:0!important}
+  .ws.mob .tools .vb,.ws.mob .tools .tsel{font-size:8px!important;padding:4px 6px!important;min-height:22px!important}
+  .ws.mob .tools .tsl{flex:1 1 105px!important;min-width:90px!important;padding:3px 5px!important;font-size:8px!important}
+  .ws.mob .tools .tsl label,.ws.mob .tools .tsl b{font-size:7px!important}
+  .ws.mob .win{position:absolute!important;z-index:25;width:min(270px,44vw)!important;max-width:calc(100% - 10px)!important;min-width:0!important;margin:0!important;border-radius:9px!important;animation:none!important;backdrop-filter:blur(12px)!important}
+  .ws.mob .win .wh{padding:5px 6px!important;gap:4px!important;min-height:27px!important}
+  .ws.mob .win .wh{touch-action:none!important;user-select:none;-webkit-user-select:none;cursor:grab}
+  .ws.mob .win .wh:active{cursor:grabbing}
+  .ws.mob .win .wh .ic{width:15px!important;height:15px!important;font-size:8px!important}
+  .ws.mob .win .wh h3{font-size:8px!important;letter-spacing:.5px!important}
+  .ws.mob .win .wh button{width:19px!important;height:19px!important;font-size:9px!important}
+  .ws.mob .win .wb{padding:6px!important;max-height:min(42vh,300px)!important;overflow:auto!important;font-size:9px!important}
+  .ws.mob .win .wb label,.ws.mob .win .wb small{font-size:8px!important}
+  .ws.mob .win .wb .btn,.ws.mob .win .wb button{font-size:8px!important;padding:4px 6px!important;min-height:22px!important}
+  .ws.mob .win input,.ws.mob .win select{font-size:10px!important;padding:4px 5px!important}
+  .ws.mob .win .wr{height:5px!important}
+}
+@media (max-width:899.98px) and (pointer:coarse) and (orientation:portrait){
+  .ws.mob .win{width:min(270px,47vw)!important}
+  .ws.mob .mbar .rail{max-width:210px!important}
+}
+
+
+/* Mobile HUD: move scene telemetry to the right, leaving the axes and sliders untouched. */
+@media (pointer:coarse) and (max-width:899.98px){
+  .ws.mob .fsbar,.ws.mob:fullscreen .fsbar,.ws.mob:-webkit-full-screen .fsbar,.ws.mob.pfs .fsbar{display:none!important}
+  .ws.mob .vp{position:relative}
+  .ws.mob .hud{
+    left:auto!important;right:8px!important;top:8px!important;
+    width:max-content!important;max-width:min(44%,220px)!important;
+    display:flex;flex-direction:row;flex-wrap:wrap;
+    justify-content:flex-end;align-content:flex-start;
+    text-align:right;
+  }
+  .ws.mob .hud span{flex:0 0 auto}
+}
+@media (pointer:coarse) and (orientation:landscape) and (max-width:899.98px){
+  .ws.mob .hud{right:10px!important;top:8px!important;max-width:min(38%,260px)!important}
+}
+
+/* Unified, task-based tool catalog: one compact launcher for desktop and mobile. */
+#launch{display:none!important}
+#winBtns{display:block;flex:1 1 100%;width:100%;min-width:0}
+.wc-row{align-items:stretch!important}
+.wc-row>.tlab{width:100%!important}
+.wc-root{display:flex;flex-direction:column;gap:7px;width:100%;min-width:0}
+.wc-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;width:100%}
+.wc-tab{min-width:0;min-height:29px;display:flex;align-items:center;justify-content:center;gap:5px;padding:5px 7px;border:1px solid var(--ln2);border-radius:8px;background:rgba(139,92,246,.08);color:var(--mut);font:inherit;font-size:10px;font-weight:800;cursor:pointer;white-space:nowrap;transition:.16s}
+.wc-tab:hover{color:var(--tx);border-color:var(--mag)}
+.wc-tab.active{color:#fff;background:linear-gradient(135deg,rgba(124,58,237,.45),rgba(192,38,211,.25));border-color:var(--vio2);box-shadow:inset 0 0 0 1px rgba(255,255,255,.04)}
+.wc-count{display:inline-flex;align-items:center;justify-content:center;min-width:15px;height:15px;padding:0 4px;border-radius:99px;background:rgba(255,255,255,.13);color:#fff;font-size:8px;font-weight:900}
+.wc-items{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:5px;width:100%;min-width:0}
+.wc-item{min-width:0;min-height:31px;display:flex;align-items:center;gap:6px;padding:6px 8px;border:1px solid var(--ln);border-radius:8px;background:rgba(139,92,246,.055);color:var(--lav);font:inherit;font-size:10px;font-weight:700;text-align:left;cursor:pointer;transition:.15s}
+.wc-item:hover{color:#fff;border-color:var(--ln2);background:rgba(139,92,246,.18)}
+.wc-item.on{color:#fff;background:linear-gradient(110deg,rgba(124,58,237,.48),rgba(192,38,211,.28));border-color:rgba(192,132,252,.85)}
+.wc-item-icon{width:16px;flex:none;text-align:center;font-style:normal;font-size:11px}
+.wc-item-name{flex:1;min-width:0;line-height:1.2;white-space:normal;overflow-wrap:anywhere}
+.wc-item-state{flex:none;color:rgba(196,181,253,.7);font-size:9px}
+.wc-item.on .wc-item-state{color:#fff}
+.fsbar{max-width:none;flex-wrap:nowrap}
+.fsbar .fcp{width:auto;min-width:72px;padding:0 10px;font-size:10px;font-weight:800}
+@media (max-width:899.98px){
+  .wc-root{gap:5px}
+  .wc-tabs{gap:3px}
+  .wc-tab{min-height:25px;padding:4px 3px;font-size:8px;gap:3px;border-radius:7px}
+  .wc-count{min-width:13px;height:13px;font-size:7px;padding:0 3px}
+  .wc-items{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+  .wc-item{min-height:29px;padding:5px 5px;font-size:8px;gap:4px;border-radius:7px}
+  .wc-item-icon{width:13px;font-size:9px}
+  .wc-item-state{font-size:8px}
+  .fsbar .fcp{min-width:62px;padding:0 7px;font-size:9px}
+}
+@media (min-width:900px){
+  .wc-items{grid-template-columns:repeat(auto-fit,minmax(132px,1fr))}
+}
+
+
+/* iPhone Edge landscape fix: iOS Edge can expose a landscape CSS width above
+   900px while its short side is still phone-sized. Match the same compact
+   floating mobile workspace used by the other phone browsers. */
+@media (pointer:coarse) and (orientation:landscape) and (min-width:900px) and (max-height:650px){
+  :root{--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--stage-vh:100vh}
+  html,body{
+    width:100%;min-width:0;max-width:100%;height:auto;min-height:100%;
+    overflow-x:hidden!important;overflow-y:auto!important;
+    overscroll-behavior-x:none!important;overscroll-behavior-y:auto!important;
+    -webkit-overflow-scrolling:touch;
+  }
+  body{touch-action:pan-y}
+  header{display:none!important}
+  .mnav{top:0;max-height:var(--stage-vh)}
+  main{
+    display:block!important;width:100%;height:auto!important;min-height:0!important;max-height:none!important;
+    margin:0!important;padding:0 0 calc(24px + var(--sab))!important;overflow:visible!important;
+  }
+  .hero,.launch{display:none!important}
+  .ws,.ws.mob{
+    position:relative!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;
+    margin:0!important;border-radius:0!important;overflow:hidden!important;isolation:isolate;
+  }
+  .ws.mob .vp{
+    position:relative!important;inset:auto!important;display:flex!important;
+    width:100%!important;height:var(--stage-vh)!important;height:100svh!important;
+    min-height:220px!important;max-height:none!important;margin:0!important;aspect-ratio:auto;
+    overflow:hidden!important;touch-action:none;
+  }
+  /* Keep the renderer's calculated aspect-ratio dimensions; do not stretch the canvas. */
+  .ws.mob .stage{max-width:100%!important;max-height:100%!important;flex:none}
+  .ws.mob .stage canvas{max-width:100%!important;max-height:100%!important;width:100%;height:100%}
+  .ws.mob .dock{display:block!important;width:100%!important;padding:0 0 8px!important;overflow:visible!important}
+  .ws.mob .mbar{
+    position:absolute!important;z-index:15;left:6px!important;right:6px!important;top:6px!important;
+    width:auto!important;padding:0!important;margin:0!important;display:flex!important;flex-wrap:nowrap!important;
+    align-items:flex-start!important;gap:6px!important;pointer-events:none;
+  }
+  .ws.mob .mbar>*{pointer-events:auto}
+  .ws.mob .mbar #axes{position:static!important;width:42px!important;height:42px!important;flex:0 0 42px!important;border-radius:9px!important}
+  .ws.mob .mbar .rail{
+    position:static!important;display:flex!important;flex:1 1 auto!important;min-width:0!important;max-width:270px!important;
+    flex-direction:column!important;gap:4px!important;
+  }
+  .ws.mob .mbar .rail .pod{
+    display:flex!important;height:25px!important;min-height:25px!important;padding:2px 5px!important;gap:4px!important;
+    background:rgba(9,6,20,.82)!important;border-radius:7px!important;
+  }
+  .ws.mob .mbar .rail .pod .cap{display:none!important}
+  .ws.mob .mbar .rail .pod .pvl{font-size:8px!important;flex-basis:32px!important;width:32px!important;min-width:32px!important}
+  .ws.mob .mbar .rail .pod button{width:20px!important;height:19px!important;font-size:10px!important}
+  .ws.mob .mbar .rail .pod .trk{min-width:30px!important;height:8px!important}
+  .ws.mob .mbar .bm{display:none!important}
+  .ws.mob .dockbar{
+    position:absolute!important;z-index:40;left:5px!important;right:5px!important;bottom:5px!important;
+    width:auto!important;max-width:none!important;margin:0!important;padding:4px!important;gap:4px!important;
+    display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;
+    border:1px solid var(--ln2);border-radius:9px;background:rgba(8,5,18,.9);backdrop-filter:blur(12px);
+  }
+  .ws.mob .dockbar .pill{font-size:9px!important;padding:5px 7px!important;border-radius:7px!important;min-height:25px!important}
+  .ws.mob .dockbar .cnt,.ws.mob .dockbar .gh{display:none!important}
+  .ws.mob .tools{
+    position:absolute!important;z-index:39;left:5px!important;right:5px!important;bottom:39px!important;
+    width:auto!important;max-width:none!important;max-height:min(42%,260px)!important;margin:0!important;padding:6px!important;
+    gap:4px!important;overflow:auto!important;border-radius:9px!important;background:rgba(8,5,18,.94)!important;
+  }
+  .ws.mob .tools .trow{gap:4px!important}
+  .ws.mob .tools .tlab{font-size:7px!important;margin:0!important}
+  .ws.mob .tools .vb,.ws.mob .tools .tsel{font-size:8px!important;padding:4px 6px!important;min-height:22px!important}
+  .ws.mob .tools .tsl{flex:1 1 105px!important;min-width:90px!important;padding:3px 5px!important;font-size:8px!important}
+  .ws.mob .tools .tsl label,.ws.mob .tools .tsl b{font-size:7px!important}
+  .ws.mob .win{
+    position:absolute!important;z-index:25;width:min(270px,44vw)!important;max-width:calc(100% - 10px)!important;
+    min-width:0!important;margin:0!important;border-radius:9px!important;animation:none!important;backdrop-filter:blur(12px)!important;
+  }
+  .ws.mob .win .wh{padding:5px 6px!important;gap:4px!important;min-height:27px!important;touch-action:none!important;user-select:none;-webkit-user-select:none;cursor:grab}
+  .ws.mob .win .wh:active{cursor:grabbing}
+  .ws.mob .win .wh .ic{width:15px!important;height:15px!important;font-size:8px!important}
+  .ws.mob .win .wh h3{font-size:8px!important;letter-spacing:.5px!important}
+  .ws.mob .win .wh button{width:19px!important;height:19px!important;font-size:9px!important}
+  .ws.mob .win .wb{padding:6px!important;max-height:min(42vh,300px)!important;overflow:auto!important;font-size:9px!important}
+  .ws.mob .win .wb label,.ws.mob .win .wb small{font-size:8px!important}
+  .ws.mob .win .wb .btn,.ws.mob .win .wb button{font-size:8px!important;padding:4px 6px!important;min-height:22px!important}
+  .ws.mob .win input,.ws.mob .win select{font-size:10px!important;padding:4px 5px!important}
+  .ws.mob .win .wr{height:5px!important}
+  .ws.mob .hud{
+    left:auto!important;right:10px!important;top:8px!important;width:max-content!important;
+    max-width:min(38%,260px)!important;display:flex;flex-direction:row;flex-wrap:wrap;
+    justify-content:flex-end;align-content:flex-start;text-align:right;
+  }
+  .ws.mob .hud span{flex:0 0 auto}
+  .ws.mob .fsbar,.ws.mob:fullscreen .fsbar,.ws.mob:-webkit-full-screen .fsbar,.ws.mob.pfs .fsbar{display:none!important}
+  .wc-root{gap:5px}
+  .wc-tabs{gap:3px}
+  .wc-tab{min-height:25px;padding:4px 3px;font-size:8px;gap:3px;border-radius:7px}
+  .wc-count{min-width:13px;height:13px;font-size:7px;padding:0 3px}
+  .wc-items{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+  .wc-item{min-height:29px;padding:5px 5px;font-size:8px;gap:4px;border-radius:7px}
+  .wc-item-icon{width:13px;font-size:9px}
+  .wc-item-state{font-size:8px}
+  .fsbar .fcp{min-width:62px;padding:0 7px;font-size:9px}
+  .ws.mob:fullscreen,.ws.mob:-webkit-full-screen,.ws.mob.pfs{width:100vw!important;height:auto!important;min-height:0!important;overflow:visible!important}
+  .ws.mob:fullscreen .vp,.ws.mob:-webkit-full-screen .vp,.ws.mob.pfs .vp{height:100svh!important;min-height:100svh!important}
+}
+
+
+
+/* iPhone Edge landscape controls refinement:
+   shift the XYZ widget slightly inward and give both slider rows a real
+   horizontal layout with enough room for labels, tracks and value buttons. */
+@media (pointer:coarse) and (orientation:landscape) and (min-width:900px) and (max-height:650px){
+  .ws.mob .mbar{
+    left:16px!important;right:12px!important;top:8px!important;
+    gap:10px!important;align-items:flex-start!important;
+  }
+  .ws.mob .mbar #axes{
+    position:static!important;flex:0 0 44px!important;
+    width:44px!important;height:44px!important;
+  }
+  .ws.mob .mbar .rail{
+    position:static!important;display:flex!important;
+    flex:0 1 278px!important;width:min(278px,calc(100vw - 96px))!important;
+    min-width:240px!important;max-width:278px!important;
+    flex-direction:column!important;align-items:stretch!important;gap:6px!important;
+  }
+  .ws.mob .mbar .rail .pod{
+    box-sizing:border-box!important;display:flex!important;
+    flex:0 0 34px!important;width:100%!important;min-width:0!important;max-width:100%!important;
+    height:34px!important;min-height:34px!important;max-height:34px!important;
+    flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;
+    gap:5px!important;padding:4px 7px!important;overflow:visible!important;
+  }
+  .ws.mob .mbar .rail .pod .cap{
+    display:block!important;flex:0 0 44px!important;width:44px!important;min-width:44px!important;
+    font-size:8px!important;line-height:1!important;white-space:nowrap!important;text-align:left!important;
+  }
+  .ws.mob .mbar .rail .pod button{
+    box-sizing:border-box!important;display:flex!important;flex:0 0 22px!important;
+    width:22px!important;min-width:22px!important;height:22px!important;min-height:22px!important;
+    align-items:center!important;justify-content:center!important;font-size:11px!important;
+  }
+  .ws.mob .mbar .rail .pod button.tiny{
+    flex:0 0 34px!important;width:34px!important;min-width:34px!important;
+    height:22px!important;min-height:22px!important;padding:0 3px!important;font-size:8px!important;
+  }
+  .ws.mob .mbar .rail .pod .trk{
+    position:relative!important;display:block!important;flex:1 1 auto!important;
+    width:auto!important;min-width:64px!important;max-width:none!important;
+    height:12px!important;min-height:12px!important;max-height:12px!important;
+    touch-action:none!important;cursor:ew-resize!important;
+  }
+  .ws.mob .mbar .rail .pod .fil{
+    left:0!important;right:auto!important;top:0!important;bottom:0!important;
+    height:100%!important;border-radius:8px!important;
+  }
+  .ws.mob .mbar .rail .pod .thb{
+    top:50%!important;width:11px!important;height:19px!important;
+    margin-left:-5.5px!important;margin-top:-9.5px!important;
+  }
+  .ws.mob .mbar .rail .pod .pvl{
+    box-sizing:border-box!important;flex:0 0 38px!important;width:38px!important;min-width:38px!important;
+    font-size:8px!important;line-height:1!important;text-align:right!important;white-space:nowrap!important;
+  }
+}
+
 </style>
 </head>
 <body>
+<div id="phoneWelcome" role="dialog" aria-modal="true" aria-labelledby="pwTitle">
+  <div class="pw-card">
+    <div class="pw-icon">📱 ↻</div>
+    <h2 id="pwTitle">STAGE Studio на смартфоне</h2>
+    <p>Для корректной работы откройте сервис в <b>Microsoft Edge</b> или <b>Яндекс Браузере</b>.</p>
+    <p class="pw-note">Пожалуйста, используйте телефон горизонтально.</p>
+    <p id="pwStatus">Нажмите «Продолжить». Если браузер поддерживает блокировку ориентации, экран повернётся автоматически. В остальных случаях поверните телефон вручную.</p>
+    <button id="pwContinue" type="button">Продолжить</button>
+  </div>
+</div>
+
 <div class="aur a1"></div><div class="aur a2"></div><div class="aur a3"></div><div class="grain"></div>
 <header>
 <div class="brand">
 <svg width="27" height="27" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#e879f9"/></linearGradient></defs><rect x="3" y="3" width="26" height="26" rx="7" fill="url(#lg)"/><path d="M16 8l7 4v8l-7 4-7-4v-8z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M16 16l7-4M16 16v8M16 16l-7-4" stroke="#fff" stroke-width="1.4" opacity=".8"/></svg>
 <div>STAGE STUDIO<small data-i18n="appSub"></small></div>
-<span class="ver" id="verTop">v3.5</span>
+<span class="ver" id="verTop">v3.6</span>
 </div>
 <div class="hr">
 <div class="lang" id="langBox">
@@ -607,13 +1225,32 @@ footer b{color:var(--vio2)}footer a{color:var(--mag);text-decoration:none}
 </div>
 <a class="chipA" href="https://www.artstation.com/dimonchik3d" target="_blank" rel="noopener"><span class="dot"></span><span class="la" data-i18n="author"></span>DIMONCHIK3D</a>
 <button class="btn bg bs" id="hHelp" type="button" data-i18n="help"></button>
-<button class="btn bp bs" id="hLoad" type="button" data-i18n="load"></button>
+<button class="btn bp bs" id="hLoad" type="button">📥<span class="lb2" data-i18n="load"></span></button>
 <button class="btn bc bs" id="hShader" type="button">◈ <span class="lb2" data-i18n="shaderBtn"></span></button>
 <button class="btn b7 bs" id="hAnim" type="button">▶ <span class="lb2" data-i18n="animBtn"></span></button>
 <button class="btn bi bs" id="hSave" type="button">💾</button>
-<button class="btn bo bs" id="hShot" type="button" data-i18n="shot"></button>
+<button class="btn bo bs" id="hShot" type="button">📷<span class="lb2" data-i18n="shot"></span></button>
+<button class="btn b8 bs hmb" id="hMenu" type="button" aria-label="Menu" aria-expanded="false">☰</button>
 </div>
 </header>
+<div class="mnav" id="mnav">
+<div class="mrow">
+<button class="btn bc bs" id="mShader" type="button">◈ <span data-i18n="shaderBtn"></span></button>
+<button class="btn b7 bs" id="mAnim" type="button">▶ <span data-i18n="animBtn"></span></button>
+<button class="btn bi bs" id="mProj" type="button">💾 <span data-i18n="projects"></span></button>
+<button class="btn ba bs" id="mKit" type="button">📦 <span data-i18n="kit"></span></button>
+<button class="btn bg bs" id="mHelp" type="button">📖 <span data-i18n="help"></span></button>
+<button class="btn b8 bs" id="mFull" type="button">⛶ <span data-i18n="mFull"></span></button>
+</div>
+<div class="mrow mrow2">
+<div class="lang" id="langBox3">
+<button type="button" data-lang="ru">RU</button>
+<button type="button" data-lang="en">EN</button>
+<button type="button" data-lang="zh">中文</button>
+</div>
+<a class="chipA" href="https://www.artstation.com/dimonchik3d" target="_blank" rel="noopener"><span class="dot"></span>DIMONCHIK3D</a>
+</div>
+</div>
 <main>
 <div class="hero rv">
 <div>
@@ -699,7 +1336,7 @@ footer b{color:var(--vio2)}footer a{color:var(--mag);text-decoration:none}
 <div class="busy" id="busy" hidden><div class="spin"></div><p id="busyTxt"></p><div class="bar"><i id="loadFill"></i></div></div>
 <div class="fatal" id="fatal" hidden><div><b data-i18n="noGL"></b><p id="fatalTxt"></p></div></div>
 </div>
-<div class="fsbar" id="fsbar"></div><div class="dock" id="dock"></div>
+<div class="fsbar" id="fsbar"></div><div class="dock" id="dock"><div class="mbar" id="mbar"></div></div>
 <input type="file" id="fileIn" multiple accept=".glb,.gltf,.bin,.fbx,.obj,.mtl,.stl,.tga,.dds,.png,.jpg,.jpeg,.webp,.bmp" hidden>
 <input type="file" id="texIn" accept=".tga,.dds,.png,.jpg,.jpeg,.webp,.bmp,image/*" multiple hidden>
 <input type="file" id="dirIn" webkitdirectory directory multiple hidden>
@@ -736,7 +1373,7 @@ footer b{color:var(--vio2)}footer a{color:var(--mag);text-decoration:none}
 <script>
 (function(){
 "use strict";
-var VER="v3.5";
+var VER="v3.6";
 var KEY="stagestudio-v35";
 var NL=String.fromCharCode(10),CR=String.fromCharCode(13),BS=String.fromCharCode(92),NUL=String.fromCharCode(0);
 function J(a){return a.join(NL)}
@@ -1106,6 +1743,48 @@ K("wireOver","Каркас поверх модели","Wireframe over model","�
 K("showVerts","Показывать вершины","Show vertices","显示顶点");
 K("vertSize","Размер вершин","Vertex size","顶点尺寸");
 K("wireOnly","Только каркас","Wireframe only","仅线框");
+K("mFull","Во весь экран","Fullscreen","全屏");
+K("wirePreview","Живой образец линий","Live line sample","线条实时预览");
+K("wireLook","Каркас · вид линий","Wireframe · line look","线框 · 线条外观");
+K("wireVerts","Вершины","Vertices","顶点");
+K("wireColL","Цвет линий","Line color","线条颜色");
+K("wireOpL","Непрозрачность линий","Line opacity","线条不透明度");
+K("wireWL","Толщина линий","Line width","线条宽度");
+K("wireBlendL","Смешивание с материалом","Blend with material","与材质混合");
+K("wireB0","Обычное","Normal","正常");
+K("wireB1","Умножение (не горит)","Multiply (no burn)","正片叠底（不过曝）");
+K("wireB2","Экран","Screen","滤色");
+K("wireB3","Сложение","Add","叠加");
+K("wireModeL","Какие рёбра рисовать","Which edges to draw","绘制哪些边");
+K("wireM0","Все рёбра","All edges","全部边");
+K("wireM1","Жёсткие + граница","Crease + boundary","硬边 + 边界");
+K("wireM2","Только граница","Boundary only","仅边界");
+K("wireAngleL","Порог жёсткости ребра","Crease threshold","硬边阈值");
+K("wireDensL","Плотность линий","Line density","线条密度");
+K("wireFadeL","Затухание вдали","Distance falloff","远处衰减");
+K("wireDimL","Приглушать материал под каркасом","Dim material under wire","压暗线框下的材质");
+K("wireGlowL","Свечение линий (bloom)","Line glow (bloom)","线条辉光");
+K("wireBiasL","Смещение глубины","Depth bias","深度偏移");
+K("wireAAL","Сглаживать линии","Antialias lines","线条抗锯齿");
+K("wireXrayL","Рисовать сквозь модель","Draw through the model","穿透模型绘制");
+K("wireHideL","Прятать невидимые рёбра","Hide occluded edges","隐藏被遮挡的边");
+K("wireNote","<b>Почему больше не «лампочка».</b> Линии рисуются отдельным слоем с настоящей толщиной, своей альфой и затуханием. Опустите <b>непрозрачность</b>, включите <b>умножение</b> или поднимите <b>приглушение материала</b> — в скоплении рёбер картинка останется читаемой. Свечение по умолчанию нулевое, поэтому bloom не раздувает линии.",
+"<b>Why it no longer burns.</b> Lines are a separate layer with real width, their own alpha and distance falloff. Lower <b>opacity</b>, switch to <b>multiply</b> or raise <b>material dim</b> — dense areas stay readable. Glow is zero by default so bloom never inflates the lines.",
+"<b>不再过曝的原因。</b>线条作为独立图层绘制，具备真实宽度、独立 Alpha 与距离衰减。降低<b>不透明度</b>、改用<b>正片叠底</b>或提高<b>材质压暗</b>，密集处依然清晰。辉光默认为零，因此不会被 bloom 放大。");
+K("wireP1","Мягкий","Soft","柔和");
+K("wireP2","Чертёж","Blueprint","蓝图");
+K("wireP3","Неон","Neon","霓虹");
+K("wireP0","Сброс","Reset","重置");
+K("wirePreset","Каркас: ","Wireframe: ","线框：");
+K("wireTag","каркас","wire","线框");
+K("fq17q","Каркас горит как лампочка","The wireframe burns like a lamp","线框亮得像灯泡");
+K("fq17a","Откройте <b>Отображение → Каркас · вид линий</b>. Опустите непрозрачность до 25–40%, поставьте смешивание <b>Умножение</b>, поднимите «Приглушать материал» и включите затухание вдали. Пресет <b>Мягкий</b> делает это одним нажатием. Толщина, плотность и порог жёсткости убирают кашу в густой сетке.",
+"Open <b>Display → Wireframe · line look</b>. Drop opacity to 25–40%, set blend to <b>Multiply</b>, raise material dim and enable distance falloff. The <b>Soft</b> preset does it in one tap. Width, density and the crease threshold clean up dense meshes.",
+"打开<b>显示 → 线框 · 线条外观</b>。把不透明度降到 25–40%，混合改为<b>正片叠底</b>，提高材质压暗并开启远处衰减。<b>柔和</b>预设可一键完成。宽度、密度与硬边阈值能理清密集网格。");
+K("fq18q","Каркас пропал в видео и запекании","Wireframe missing in video and baking","视频与烘焙中线框消失");
+K("fq18a","Исправлено: состояние каркаса пишется в траекторию покадрово и восстанавливается на каждом кадре сборки, а также хранится в каждом кадре монтажа. Комплект теперь наследует текущий каркас для общих планов, облёта, вертикали и 360°.",
+"Fixed: the wireframe state is recorded into the trajectory and restored on every baked frame, and it is stored per montage shot. The kit now inherits the current wireframe for hero views, turntable, vertical and 360°.",
+"已修复：线框状态会写入轨迹并在每个烘焙帧恢复，也保存在每个剪辑镜头中。套件的主图、环绕、竖版与 360° 现在继承当前线框设置。");
 K("matMode","Материал","Material","材质");
 K("uvChecker","UV-шахматка","UV checker","UV 棋盘");
 K("shadeGroup","Затенение и геометрия","Shading and geometry","着色与几何");
@@ -2384,7 +3063,7 @@ K("ed_sky","облака и солнце","clouds and sun","云与阳光");
 var DEF={
 lang:"ru",display:0,wire:false,verts:false,vertSize:3,flat:false,cull:true,ghost:100,
 useN:true,useAO:true,useE:true,useH:true,useA:true,glowSel:true,envInt:100,
-gizmo:true,gizMode:"move",snap:false,fov:38,ortho:false,qual:1,zoom:100,dpr:1.5,prof:"hi",panelOpen:true,
+gizmo:true,gizMode:"move",snap:false,fov:38,ortho:false,qual:1,zoom:100,dpr:1.5,prof:"hi",panelOpen:false,
 aa:3,aniso:8,shadows:true,shadowRes:1536,bloomOn:true,reflFade:42,fpsCap:0,autoQ:false,lightPrev:true,
 aspect:"16:9",dof:false,dofAmt:35,dofRange:180,dofShift:0,plinth:false,plinthH:18,plinthR:135,
 grid:true,gridCell:1,gridSub:5,gridW:1.6,gridOp:52,gridMajOp:90,gridFade:30,gridAxes:true,
@@ -2404,6 +3083,8 @@ kitVertOn:true,kitWireOn:true,kitSheet:true,kitSpec:true,kitViewer:true,kitBreak
 autosave:true,recentOn:true,recentMax:12,
 bindAll:true,bindOver:true,bindAuto:true,uvSet:0,uvSel:false,uvUnder:"base",uvUnderOp:60,
 edit:false,pivot:"center",rectMode:"hit",
+wireCol:"#c4b5fd",wireOp:34,wireW:1,wireMode:0,wireAngle:24,wireDens:100,
+wireFade:35,wireDim:22,wireGlow:0,wireBias:30,wireAA:true,wireXray:false,wireHide:true,wireBlend:0,
 shSel:0,shPreset:0,animSel:-1,animPlaying:false,animLoop:true,animSpeed:100,animTime:0};
 var S=Object.assign({},DEF);
 var TEXRE=/[.](tga|dds|png|jpe?g|webp|bmp)$/i;
@@ -2422,7 +3103,7 @@ var PROF=[
 {id:"bal",nk:"profBal",sk:"profBalS",v:{qual:.85,aa:1,aniso:4,shadowRes:1024,bloomOn:true,part:40,refl:32,dpr:1.25,fpsCap:0,grain:10,vig:30,dof:false}},
 {id:"hi",nk:"profHi",sk:"profHiS",v:{qual:1,aa:3,aniso:8,shadowRes:1536,bloomOn:true,part:55,refl:45,dpr:1.5,fpsCap:0,grain:11,vig:34,dof:false}},
 {id:"max",nk:"profMax",sk:"profMaxS",v:{qual:1.3,aa:4,aniso:16,shadowRes:2048,bloomOn:true,part:75,refl:60,dpr:2,fpsCap:0,grain:11,vig:34,dof:true}}];
-function msS(){return S.aa===2?2:S.aa>=3?4:0}
+function msS(){return isMob()?0:(S.aa===2?2:S.aa>=3?4:0)}
 function fxOn(){return S.aa===1||S.aa===4}
 function aaTxt(){return S.aa===0?t("off"):S.aa===1?"FXAA":S.aa===2?"2×":S.aa===3?"4×":"4×+FXAA"}
 function basePh(){return Math.PI/2-S.orbitEl*Math.PI/180}
@@ -2861,16 +3542,19 @@ var n=parseInt(h.slice(1),16);
 return [Math.pow((n>>16&255)/255,2.2),Math.pow((n>>8&255)/255,2.2),Math.pow((n&255)/255,2.2)];
 }
 var cv=$("gl"),gl=null,ok=false,HDR=false,ANI=null,MAXANI=1;
-try{gl=cv.getContext("webgl2",{antialias:false,alpha:false,depth:true,preserveDrawingBuffer:false,powerPreference:"high-performance"})}catch(e){}
+var glAttrs={alpha:false,antialias:false,depth:true,stencil:false,premultipliedAlpha:false,preserveDrawingBuffer:false,powerPreference:"default",failIfMajorPerformanceCaveat:false};
+try{gl=cv.getContext("webgl2",glAttrs)}catch(e){console.warn("STAGE WebGL2 context options failed:",e)}
+if(!gl){try{gl=cv.getContext("webgl2",{alpha:false,antialias:false,depth:true})}catch(e){console.warn("STAGE WebGL2 fallback failed:",e)}}
 if(gl){
 ok=true;
 HDR=!!gl.getExtension("EXT_color_buffer_float");
+if(isIOSSafari())HDR=false;
 gl.getExtension("OES_texture_float_linear");
 ANI=gl.getExtension("EXT_texture_filter_anisotropic")||gl.getExtension("WEBKIT_EXT_texture_filter_anisotropic");
 if(ANI)MAXANI=gl.getParameter(ANI.MAX_TEXTURE_MAX_ANISOTROPY_EXT);
 }else{
 $("fatal").hidden=false;
-setTxt("fatalTxt",t("noGLtext"));
+setTxt("fatalTxt",t("noGLtext")+(isIOSSafari()?" Safari не предоставил WebGL 2. Проверьте обновление iOS и режим блокировки для этого сайта.":""));
 }
 var bounds={h:2,radius:2,center:[0,1,0],ext:[2,2,2]};
 var HD="#version 300 es"+NL+"precision highp float;"+NL+"precision highp int;"+NL;
@@ -3081,7 +3765,7 @@ EF,
 "uniform float uHB,uHM,uHS,uHN,uHO,uHE,uHH,uVC,uNS,uOS,uES,uHS2,uCut,uAM,uUnlit,uUN,uUA,uUE,uUH;",
 "uniform float uMCh,uSCh,uOCh,uSFA,uFG,uBL,uFV,uFU,uIM,uIS,uIO;",
 "uniform vec4 uUv[7];",
-"uniform float uTr,uIOR,uTh,uDi,uAb,uCoat,uIrid,uRet,uShOn2;",
+"uniform float uTr,uIOR,uTh,uDi,uAb,uCoat,uIrid,uRet,uShOn2,uWDim;",
 "uniform vec2 uRes,uSTx;",
 "uniform sampler2D uBG,uTex,uShadow,uMT,uST,uNT,uOT,uET,uHT;",
 "const float PI=3.14159265;",
@@ -3395,8 +4079,61 @@ P.fxaa=prog(FSQ,HD+J([
 "vec3 r2=r1*0.5+0.25*(texture(uSrc,vUV-dir*0.5).rgb+texture(uSrc,vUV+dir*0.5).rgb);",
 "float l2=lm(r2);",
 "o=vec4((l2<mn||l2>mx)?r1:r2,1.0);}"]));
+try{P.wire=prog(
+HD+J([
+"layout(location=0) in vec3 aA;",
+"layout(location=1) in vec3 aB;",
+"layout(location=2) in vec2 aAI;",
+"layout(location=3) in vec2 aC;",
+"uniform mat4 uProj,uView,uModel;",
+"uniform vec2 uRes;",
+"uniform vec3 uCam;",
+"uniform float uW,uDens,uMode,uAngle,uBias,uFadeN,uFadeF;",
+"out float vSide,vHW,vFade;",
+"void cull(){gl_Position=vec4(2.0,2.0,2.0,1.0);vSide=0.0;vHW=1.0;vFade=0.0;}",
+"void main(){",
+"float ang=aAI.x,id=aAI.y;",
+"bool keep=uMode<0.5?true:(uMode<1.5?ang>=uAngle:ang>=179.5);",
+"float r=fract(sin(id*12.9898+78.233)*43758.5453);",
+"if(!keep||r>uDens){cull();return;}",
+"mat4 mvp=uProj*uView*uModel;",
+"vec4 ca=mvp*vec4(aA,1.0),cb=mvp*vec4(aB,1.0);",
+"float nw=0.03;",
+"if(ca.w<nw&&cb.w<nw){cull();return;}",
+"if(ca.w<nw){float t=(nw-ca.w)/max(cb.w-ca.w,1e-6);ca=ca+(cb-ca)*t;}",
+"else if(cb.w<nw){float t2=(nw-cb.w)/max(ca.w-cb.w,1e-6);cb=cb+(ca-cb)*t2;}",
+"vec4 c=mix(ca,cb,aC.x);",
+"vec2 sa=ca.xy/max(ca.w,1e-4)*uRes*0.5;",
+"vec2 sb=cb.xy/max(cb.w,1e-4)*uRes*0.5;",
+"vec2 d=sb-sa;float L=length(d);",
+"vec2 nn=L>1e-4?vec2(-d.y,d.x)/L:vec2(0.0,1.0);",
+"float hw=uW*0.5+0.6;",
+"c.xy+=nn*aC.y*hw*(2.0/uRes)*c.w;",
+"c.z-=uBias*c.w;",
+"vec4 wa=uModel*vec4(aA,1.0),wb=uModel*vec4(aB,1.0);",
+"vec3 wp=mix(wa.xyz,wb.xyz,aC.x);",
+"float dist=length(uCam-wp);",
+"vFade=1.0-clamp((dist-uFadeN)/max(uFadeF-uFadeN,0.001),0.0,1.0);",
+"vSide=aC.y;vHW=hw;",
+"gl_Position=c;}"]),
+HD+J([
+"in float vSide,vHW,vFade;out vec4 o;",
+"uniform vec3 uCol;",
+"uniform float uOp,uW,uAA,uGlow,uBlend;",
+"void main(){",
+"float d=abs(vSide)*vHW;",
+"float h0=uW*0.5;",
+"float a=uAA>0.5?1.0-smoothstep(max(h0-0.55,0.0),h0+0.65,d):(d<=h0?1.0:0.0);",
+"a*=uOp*vFade;",
+"if(a<0.004)discard;",
+"vec3 c=uCol*(1.0+uGlow*2.4);",
+"if(uBlend>0.5&&uBlend<1.5)o=vec4(mix(vec3(1.0),clamp(c,0.0,1.0),a),1.0);",
+"else if(uBlend>1.5)o=vec4(c*a,1.0);",
+"else o=vec4(c,a);}"]));
+}catch(wireShaderError){P.wire=null;console.error("STAGE wire shader disabled:",wireShaderError);}
 }
 var eVAO=null,qTex=null,bTex=null,rTex=null,wTex=null,wDirty=true,wCv=document.createElement("canvas");
+var wireQuad=null,PFS=false;
 var SHADOW=null,LIVE=null,pFB=null,SH=1536,liveScale=1,W=2,H=2;
 var LOGO=null,logoName="",LOGOFILE=null;
 var bufs=[],vaos=[],partVAO=null,rainVAO=null,PC=520,RC=900,fVAO=null;
@@ -3658,6 +4395,9 @@ gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.FLOAT,false,12,0);
 gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,fi);
 gl.bindVertexArray(null);
 buildGrid();buildRing();buildPlinth();
+wireQuad=gl.createBuffer();bufs.push(wireQuad);
+gl.bindBuffer(gl.ARRAY_BUFFER,wireQuad);
+gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([0,-1,1,-1,0,1,1,1]),gl.STATIC_DRAW);
 var sd=new Float32Array(PC*3);
 for(var i=0;i<PC;i++){sd[i*3]=Math.random();sd[i*3+1]=Math.random();sd[i*3+2]=Math.random()}
 var pb=gl.createBuffer();bufs.push(pb);
@@ -3973,6 +4713,42 @@ gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,el);
 gl.bindVertexArray(null);
 return va;
 }
+function buildEdges(pos,ia,n){
+var N=Math.max(1,n),M=new Map(),E=[];
+for(var i=0;i<ia.length;i+=3){
+var a=ia[i],b=ia[i+1],c=ia[i+2];
+if(a===b||b===c||a===c)continue;
+var ax=pos[a*3],ay=pos[a*3+1],az=pos[a*3+2];
+var ux=pos[b*3]-ax,uy=pos[b*3+1]-ay,uz=pos[b*3+2]-az;
+var vx=pos[c*3]-ax,vy=pos[c*3+1]-ay,vz=pos[c*3+2]-az;
+var fx=uy*vz-uz*vy,fy=uz*vx-ux*vz,fz=ux*vy-uy*vx;
+var fl=Math.sqrt(fx*fx+fy*fy+fz*fz);
+if(fl<1e-12)continue;
+fx/=fl;fy/=fl;fz/=fl;
+for(var e=0;e<3;e++){
+var p=e===0?a:(e===1?b:c),q=e===0?b:(e===1?c:a);
+var k=p<q?p*N+q:q*N+p;
+var j=M.get(k);
+if(j===undefined){M.set(k,E.length/7);E.push(p,q,fx,fy,fz,1,180)}
+else{
+var o=j*7;
+if(E[o+5]===1){
+var d=E[o+2]*fx+E[o+3]*fy+E[o+4]*fz;
+E[o+6]=Math.acos(cl(d,-1,1))*180/Math.PI;
+E[o+5]=2;
+}else{E[o+6]=180;E[o+5]=3}
+}
+}
+}
+var m=E.length/7,out=new Float32Array(m*8);
+for(var e2=0;e2<m;e2++){
+var o2=e2*7,p2=E[o2],q2=E[o2+1],w=e2*8;
+out[w]=pos[p2*3];out[w+1]=pos[p2*3+1];out[w+2]=pos[p2*3+2];
+out[w+3]=pos[q2*3];out[w+4]=pos[q2*3+1];out[w+5]=pos[q2*3+2];
+out[w+6]=E[o2+6];out[w+7]=e2;
+}
+return {data:out,count:m};
+}
 function makePrim(obj,pos,nrm,uv,col,idx,mat,uvSets,uvNames){
 var n=pos.length/3;
 if(!n)return null;
@@ -4025,6 +4801,21 @@ var pr={objId:obj.id,vb:vb,ub:ub,idx:ia,count:ia.length,lineCount:li.length,
 uv:ua,uvSets:uvSets||null,mat:mat,hasVC:!!col,min:mn,max:mx,depth:0};
 pr.vao=primVAO(pr,ib);
 pr.lineVAO=primVAO(pr,lb);
+// Build a separate instanced edge stream for the adjustable wireframe renderer.
+var edgeData=buildEdges(pos,ia,n);
+var edgeBuf=gl.createBuffer();bufs.push(edgeBuf);
+gl.bindBuffer(gl.ARRAY_BUFFER,edgeBuf);
+gl.bufferData(gl.ARRAY_BUFFER,edgeData.data,gl.STATIC_DRAW);
+var edgeVAO=gl.createVertexArray();vaos.push(edgeVAO);
+gl.bindVertexArray(edgeVAO);
+gl.bindBuffer(gl.ARRAY_BUFFER,edgeBuf);
+gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.FLOAT,false,32,0);gl.vertexAttribDivisor(0,1);
+gl.enableVertexAttribArray(1);gl.vertexAttribPointer(1,3,gl.FLOAT,false,32,12);gl.vertexAttribDivisor(1,1);
+gl.enableVertexAttribArray(2);gl.vertexAttribPointer(2,2,gl.FLOAT,false,32,24);gl.vertexAttribDivisor(2,1);
+gl.bindBuffer(gl.ARRAY_BUFFER,wireQuad);
+gl.enableVertexAttribArray(3);gl.vertexAttribPointer(3,2,gl.FLOAT,false,8,0);gl.vertexAttribDivisor(3,0);
+gl.bindVertexArray(null);
+pr.wireVAO=edgeVAO;pr.edgeCount=edgeData.count;
 PRIMS.push(pr);obj.tris+=ia.length/3;pDirty=true;pickDirty=true;
 if(uvNames&&uvNames.length>UVNAMES.length)UVNAMES=uvNames.slice();
 return pr;
@@ -5300,10 +6091,44 @@ S.orbitEl=cl(v,-25,85);cam.tph=basePh();
 manualUntil=performance.now()+900;saveS();syncStrip();
 }
 function setZoom(v){S.zoom=cl(v,25,400);zoomUI();saveS()}
+/* Keep the mobile fill and thumb in one coordinate system. On phones both
+   tracks are horizontal; the height slider intentionally runs max-to-min
+   from left to right, while zoom runs min-to-max. Inline !important values
+   override legacy portrait rules that previously forced the fill width to auto. */
+function paintPodTrack(fill,thumb,track,ratio,horizontal){
+ratio=cl(ratio,0,1);
+if(!fill||!thumb||!track)return;
+if(horizontal){
+  var pct=(ratio*100).toFixed(3)+"%";
+  fill.style.setProperty("position","absolute","important");
+  fill.style.setProperty("left","0","important");
+  fill.style.setProperty("right","auto","important");
+  fill.style.setProperty("top","0","important");
+  fill.style.setProperty("bottom","0","important");
+  fill.style.setProperty("width",pct,"important");
+  fill.style.setProperty("height","100%","important");
+  thumb.style.setProperty("left",pct,"important");
+  thumb.style.setProperty("top","50%","important");
+  thumb.style.setProperty("margin-left","0","important");
+  thumb.style.setProperty("margin-top","0","important");
+  thumb.style.setProperty("transform","translate(-50%,-50%)","important");
+}else{
+  /* Remove mobile inline overrides if layout changes back to a desktop track. */
+  ["position","left","right","top","bottom","width","height"].forEach(function(k){fill.style.removeProperty(k)});
+  ["left","top","margin-left","margin-top","transform"].forEach(function(k){thumb.style.removeProperty(k)});
+  /* On desktop the track is vertical: fill rises from the bottom to the thumb. */
+  fill.style.width="100%";
+  fill.style.height=((1-ratio)*100).toFixed(3)+"%";
+  thumb.style.left="50%";
+  thumb.style.top=(ratio*Math.max(0,track.clientHeight-9))+"px";
+  thumb.style.marginLeft="-9.5px";
+  thumb.style.marginTop="0";
+  thumb.style.transform="none";
+}
+}
 function zoomUI(){
 var t2=cl((S.zoom-25)/375,0,1),f=$("zFill"),th=$("zThumb"),tr=$("zTrack");
-if(f)f.style.height=Math.round((1-t2)*100)+"%";
-if(th&&tr)th.style.top=Math.round(t2*(tr.clientHeight-9))+"px";
+paintPodTrack(f,th,tr,t2,isMob());
 setTxt("zVal",(100/S.zoom).toFixed(2)+"×");
 var zr=$("cZoom");if(zr){zr.value=S.zoom;paintR(zr)}
 }
@@ -5317,8 +6142,8 @@ pushUndo();applyD(snapOf(targetIds()),dTrans(0,d,0));
 function heightUI(){
 var v=curLift(),t2=cl((v-HMIN)/(HMAX-HMIN),0,1);
 var f=$("hFill"),th=$("hThumb"),tr=$("hTrack");
-if(f)f.style.height=Math.round(t2*100)+"%";
-if(th&&tr)th.style.top=Math.round((1-t2)*(tr.clientHeight-9))+"px";
+/* Height maps in reverse on mobile: left is maximum, right is floor. */
+paintPodTrack(f,th,tr,1-t2,isMob());
 setTxt("hVal",v.toFixed(2));
 var hr=$("cLift");if(hr){hr.value=cl(v,HMIN,HMAX);paintR(hr)}
 }
@@ -5485,7 +6310,7 @@ if(s[1]>box[3])box[3]=s[1];
 }
 return box;
 }
-var dragging=false,panning=false,lastX=0,lastY=0,ptrs={},pinch=0;
+var dragging=false,panning=false,lastX=0,lastY=0,ptrs={},pinch=0,pinchMidX=0,pinchMidY=0;
 var gizDrag=null,downPt=null,moved=0,capId=null,mq=null,ovDirty=true;
 function relCap(){
 if(capId!==null){try{cv.releasePointerCapture(capId)}catch(e){}capId=null}
@@ -5548,6 +6373,14 @@ setSel([]);closeWin("insp");
 }
 updateStats();inspStats();heightUI();saveS();syncUI();
 }
+function panCameraByPixels(ddx,ddy){
+var f=cam.r*Math.tan(S.fov*Math.PI/360)*2/Math.max(cssH,1);
+var rx=Math.cos(cam.th),rz=-Math.sin(cam.th);
+var ux=-Math.cos(cam.ph)*Math.sin(cam.th),uy=Math.sin(cam.ph),uz=-Math.cos(cam.ph)*Math.cos(cam.th);
+cam.tt[0]+=(-ddx*rx+ddy*ux)*f;
+cam.tt[1]+=ddy*uy*f;
+cam.tt[2]+=(-ddx*rz+ddy*uz)*f;
+}
 function bindInput(){
 var vp=$("vp");
 cv.addEventListener("contextmenu",function(e){e.preventDefault()});
@@ -5573,7 +6406,9 @@ e.preventDefault();return;
 if(Object.keys(ptrs).length===2){
 var kk=Object.keys(ptrs);
 pinch=Math.hypot(ptrs[kk[0]].x-ptrs[kk[1]].x,ptrs[kk[0]].y-ptrs[kk[1]].y);
-dragging=false;return;
+pinchMidX=(ptrs[kk[0]].x+ptrs[kk[1]].x)/2;
+pinchMidY=(ptrs[kk[0]].y+ptrs[kk[1]].y)/2;
+dragging=false;panning=false;cv.classList.remove("drag","pan");return;
 }
 panning=e.button===2||(e.button===1&&e.ctrlKey)||(e.button===0&&e.shiftKey);
 dragging=true;lastX=e.clientX;lastY=e.clientY;
@@ -5609,20 +6444,19 @@ applyD(gizDrag.sn,D);return;
 }
 var k=Object.keys(ptrs);
 if(k.length>=2){
-var d=Math.hypot(ptrs[k[0]].x-ptrs[k[1]].x,ptrs[k[0]].y-ptrs[k[1]].y);
+var pA=ptrs[k[0]],pB=ptrs[k[1]],d=Math.hypot(pA.x-pB.x,pA.y-pB.y);
+var midX=(pA.x+pB.x)/2,midY=(pA.y+pB.y)/2;
 if(pinch>0)setZoom(S.zoom*(pinch/Math.max(d,1)));
-pinch=d;manualUntil=performance.now()+1500;return;
+/* Two-finger translation pans the camera; changing finger distance still zooms. */
+panCameraByPixels(midX-pinchMidX,midY-pinchMidY);
+pinch=d;pinchMidX=midX;pinchMidY=midY;
+manualUntil=performance.now()+1500;return;
 }
 if(!dragging)return;
 var ddx=e.clientX-lastX,ddy=e.clientY-lastY;
 lastX=e.clientX;lastY=e.clientY;
 if(panning){
-var f=cam.r*Math.tan(S.fov*Math.PI/360)*2/cssH;
-var rx=Math.cos(cam.th),rz=-Math.sin(cam.th);
-var ux=-Math.cos(cam.ph)*Math.sin(cam.th),uy=Math.sin(cam.ph),uz=-Math.cos(cam.ph)*Math.cos(cam.th);
-cam.tt[0]+=(-ddx*rx+ddy*ux)*f;
-cam.tt[1]+=ddy*uy*f;
-cam.tt[2]+=(-ddx*rz+ddy*uz)*f;
+panCameraByPixels(ddx,ddy);
 }else{
 cam.tth-=ddx*.006;
 cam.tph=cl(cam.tph-ddy*.006,.06,2.0);
@@ -5778,18 +6612,19 @@ var on=false;
 tr.addEventListener("pointerdown",function(e){
 on=true;
 try{tr.setPointerCapture(e.pointerId)}catch(er){}
-fn(e.clientY);e.preventDefault();e.stopPropagation();
+fn(isMob()?e.clientX:e.clientY);e.preventDefault();e.stopPropagation();
 });
-tr.addEventListener("pointermove",function(e){if(on){fn(e.clientY);e.preventDefault()}});
+tr.addEventListener("pointermove",function(e){if(on){fn(isMob()?e.clientX:e.clientY);e.preventDefault()}});
 tr.addEventListener("pointerup",function(e){
 on=false;try{tr.releasePointerCapture(e.pointerId)}catch(er){}
 });
 tr.addEventListener("pointercancel",function(){on=false});
 return tr;
 }
-var zt=podTrack($("zTrack"),function(y){
+var zt=podTrack($("zTrack"),function(pos){
 var r=zt.getBoundingClientRect();
-setZoom(25+cl((y-r.top)/Math.max(1,r.height),0,1)*375);
+var q=isMob()?(pos-r.left)/Math.max(1,r.width):(pos-r.top)/Math.max(1,r.height);
+setZoom(25+cl(q,0,1)*375);
 });
 zt.addEventListener("dblclick",function(){setZoom(100)});
 $("zoom").addEventListener("wheel",function(e){
@@ -5800,9 +6635,10 @@ $("zoom").addEventListener("pointerdown",function(e){e.stopPropagation()});
 $("zIn").addEventListener("click",function(){setZoom(S.zoom/1.15)});
 $("zOut").addEventListener("click",function(){setZoom(S.zoom*1.15)});
 $("zRst").addEventListener("click",function(){setZoom(100)});
-var ht=podTrack($("hTrack"),function(y){
+var ht=podTrack($("hTrack"),function(pos){
 var r=ht.getBoundingClientRect();
-setLift(HMAX-cl((y-r.top)/Math.max(1,r.height),0,1)*(HMAX-HMIN));
+var q=isMob()?(pos-r.left)/Math.max(1,r.width):(pos-r.top)/Math.max(1,r.height);
+setLift(HMAX-cl(q,0,1)*(HMAX-HMIN));
 });
 ht.addEventListener("dblclick",function(){setLift(0)});
 $("hgt").addEventListener("wheel",function(e){
@@ -5960,6 +6796,7 @@ u1(p,"uReflFade",cl(S.reflFade/100,.05,1.6));
 u1(p,"uWire",wire?1:0);u1(p,"uDisp",wire?12:S.display);
 u3(p,"uSelCol",lin("#e879f9"));
 u1(p,"uFlat",S.flat?1:0);
+u1(p,"uWDim",(!mirror&&S.wire&&S.display!==12)?cl(S.wireDim/100,0,.95):0);
 u1(p,"uGhost",mirror?1:cl(S.ghost/100,0,1));
 u1(p,"uUN",S.useN?1:0);u1(p,"uUA",S.useAO?1:0);
 u1(p,"uUE",S.useE?1:0);u1(p,"uUH",S.useH?1:0);
@@ -6097,6 +6934,69 @@ if(e==="sky")return [1,1,1];
 if(e==="paper")return [.6,.55,.75];
 return [.68,.48,1];
 }
+function wireBlendSet(){
+var b=S.wireBlend|0;
+gl.enable(gl.BLEND);
+if(b===1)gl.blendFunc(gl.ZERO,gl.SRC_COLOR);
+else if(b===2)gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_COLOR);
+else if(b===3)gl.blendFunc(gl.ONE,gl.ONE);
+else gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+}
+function drawDepthPrepass(vw,pv){
+if(!allv.length)return;
+var p=P.depth;
+gl.useProgram(p.p);
+M4(p,"uVP",mul(pv,vw));
+gl.colorMask(false,false,false,false);
+gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.depthMask(true);
+gl.disable(gl.BLEND);gl.enable(gl.CULL_FACE);gl.cullFace(gl.BACK);
+for(var i=0;i<allv.length;i++){
+var q=allv[i],o=OMAP[q.objId];if(!o)continue;
+M4(p,"uModel",o.world);
+gl.frontFace(det3(o.world)<0?gl.CW:gl.CCW);
+gl.bindVertexArray(q.vao);
+gl.drawElements(gl.TRIANGLES,q.count,gl.UNSIGNED_INT,0);
+}
+gl.frontFace(gl.CCW);gl.bindVertexArray(null);
+gl.colorMask(true,true,true,true);
+}
+function drawWire(vw,pv,cp,T,only){
+if(!allv.length||!wireQuad||!P.wire)return;
+var p=P.wire;
+gl.useProgram(p.p);
+M4(p,"uProj",pv);M4(p,"uView",vw);
+u2(p,"uRes",T.w,T.h);
+u3(p,"uCam",cp);
+u3(p,"uCol",lin(S.wireCol));
+u1(p,"uOp",cl((only?Math.max(S.wireOp,72):S.wireOp)/100,.02,1));
+var wpx=cl(S.wireW*T.h/1080,.7,14);
+u1(p,"uW",wpx);
+u1(p,"uAA",S.wireAA?1:0);
+u1(p,"uDens",cl(S.wireDens/100,.02,1));
+u1(p,"uMode",S.wireMode|0);
+u1(p,"uAngle",S.wireAngle);
+u1(p,"uBias",S.wireBias*1e-5);
+u1(p,"uGlow",S.wireGlow/100);
+u1(p,"uBlend",S.wireBlend|0);
+var f=cl(S.wireFade/100,0,1),R=Math.max(.4,bounds.radius);
+u1(p,"uFadeN",Math.max(.05,cam.r-R));
+u1(p,"uFadeF",f<.005?1e6:Math.max(.1,cam.r-R+2*R*(1.6-1.4*f)));
+wireBlendSet();
+gl.depthMask(false);gl.disable(gl.CULL_FACE);
+if(S.wireXray||(only&&!S.wireHide))gl.disable(gl.DEPTH_TEST);
+else{gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL)}
+for(var i=0;i<allv.length;i++){
+var q=allv[i],o=OMAP[q.objId];
+if(!o||!q.wireVAO||!q.edgeCount)continue;
+M4(p,"uModel",o.world);
+gl.bindVertexArray(q.wireVAO);
+gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,q.edgeCount);
+drawCalls++;
+}
+gl.bindVertexArray(null);
+gl.depthMask(true);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);
+gl.enable(gl.CULL_FACE);gl.disable(gl.BLEND);
+}
 function renderScene(time,T,isExp){
 var w=T.w,h=T.h,P0=pal(),asp=w/h,f=S.fov*Math.PI/180;
 var useW=!!T.wm&&S.wm&&S.wmText,EV=ENVS[S.env];
@@ -6137,8 +7037,7 @@ gl.disable(gl.BLEND);
 }
 drawGrid(_vw,_pr);
 gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.disable(gl.BLEND);gl.enable(gl.CULL_FACE);
-var wireOnly=S.display===12,offset=(S.wire&&!wireOnly);
-if(offset){gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(1.2,2)}
+var wireOnly=S.display===12,wireOn=(S.wire||wireOnly);
 if(S.ghost<100||S.display===4){
 gl.enable(gl.BLEND);
 gl.blendFunc(gl.SRC_ALPHA,S.display===4?gl.ONE:gl.ONE_MINUS_SRC_ALPHA);
@@ -6147,10 +7046,10 @@ gl.depthMask(false);
 if(wireOnly){
 gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
 gl.disable(gl.POLYGON_OFFSET_FILL);
-drawModel(_vw,_pr,lv,cp,P0,false,true,allv,T,"opaque");
+drawWire(_vw,_pr,cp,T,true);
 gl.disable(gl.BLEND);
 }else drawModel(_vw,_pr,lv,cp,P0,false,false,vis,T,"opaque");
-if(offset)gl.disable(gl.POLYGON_OFFSET_FILL);
+// Removed orphaned offset guard: `offset` was never defined.
 if(T.ms){
 gl.bindFramebuffer(gl.READ_FRAMEBUFFER,T.ms.f);
 gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER,T.scene.f);
@@ -6200,7 +7099,7 @@ gl.depthMask(true);gl.disable(gl.BLEND);
 if(S.wire){
 gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
 gl.depthMask(false);gl.disable(gl.CULL_FACE);
-drawModel(_vw,_pr,lv,cp,P0,false,true,allv,T,"opaque");
+drawWire(_vw,_pr,cp,T,false);
 gl.depthMask(true);gl.enable(gl.CULL_FACE);gl.disable(gl.BLEND);
 }
 }
@@ -6561,6 +7460,8 @@ if(BK.phase==="capture"&&S.lightPrev)return .62;
 return liveScale;
 }
 function sizeCanvas(){
+var wsEl=$("ws");
+if(wsEl)wsEl.style.setProperty("--ar",String(aspRatio()));
 var r=$("vp").getBoundingClientRect(),ar=aspRatio();
 var aw=Math.max(1,r.width),ah=Math.max(1,r.height);
 var w2=aw,h2=aw/ar;
@@ -6571,14 +7472,17 @@ if(st){st.style.width=cssW+"px";st.style.height=cssH+"px"}
 var w,h;
 if(rec.lockW){w=rec.lockW;h=rec.lockH}
 else{
-var dpr=Math.min(window.devicePixelRatio||1,S.dpr)*S.qual*prevScale();
+var mobile=isMob(),safariIOS=isIOSSafari();
+/* Safari iOS uses a conservative backing buffer to avoid GPU-memory spikes. */
+var dpr=Math.min(window.devicePixelRatio||1,S.dpr,mobile?(safariIOS?1.35:2.5):2.5)*S.qual*prevScale();
+if(mobile)dpr=Math.max(safariIOS?.85:1.25,dpr);
 w=Math.max(2,Math.round(cssW*dpr));h=Math.max(2,Math.round(cssH*dpr));
 }
 if(w!==W||h!==H){
 W=w;H=h;cv.width=w;cv.height=h;
 resizeLive();shDirty=true;ovDirty=true;pickDirty=true;
 }
-var d2=Math.min(window.devicePixelRatio||1,2);
+var d2=Math.min(window.devicePixelRatio||1,isIOSSafari()?1.35:2.5);
 ["wm","giz"].forEach(function(id){
 var c=$(id);if(!c)return;
 var cw=Math.max(2,Math.round(cssW*d2)),ch=Math.max(2,Math.round(cssH*d2));
@@ -7143,7 +8047,7 @@ function bkSample(){
 var tm=(performance.now()-BK.t0)/1000;
 if(tm>S.bkMax){bkStop();return}
 BK.samples.push([tm,cam.th,cam.ph,cam.r,cam.target[0],cam.target[1],cam.target[2],
-ringPhase,S.expl,S.display,EORD.indexOf(S.env)]);
+ringPhase,S.expl,S.display,EORD.indexOf(S.env),S.wire?1:0]);
 BK.dur=tm;
 setTxt("hudBake","⏺ "+tm.toFixed(1)+"s");
 bkTele();
@@ -7299,7 +8203,7 @@ function curShot(name){
 return {name:name||(t("shotN")+(SHOTS.length+1)),dur:3,
 th:cam.tth,ph:cam.tph,r:cam.baseR,zoom:S.zoom,
 t:[cam.tt[0],cam.tt[1],cam.tt[2]],el:S.orbitEl,
-display:S.display,env:S.env,drift:18,fade:12};
+display:S.display,env:S.env,wire:S.wire,drift:18,fade:12};
 }
 function addShot(name){
 SHOTS.push(curShot(name));
@@ -7669,6 +8573,7 @@ bkProg(0,t("preparing"));
 klog(t("kitStarted")+model.name,"run");
 var files=[],urls=[],W2=S.kitSize,ar=aspRatio(),H2=Math.round(W2/ar);
 var sv={disp:S.display,wire:S.wire,fade:S.fade,expl:S.expl,env:S.env,time:S.animTime,
+kitWire:S.wire,
 th:cam.tth,ph:cam.tph,r:cam.baseR,zoom:S.zoom,
 t:[cam.tt[0],cam.tt[1],cam.tt[2]],el:S.orbitEl};
 function restore(){
@@ -8066,7 +8971,7 @@ LOGO=await imgLoad(u);LOGOFILE=lf;logoName=lf.name;
 }catch(e){}
 }
 liveScale=1;W=0;H=0;
-initShadow(S.shadowRes);applyAniso();
+initShadow(isMob()?Math.min(S.shadowRes,1024):S.shadowRes);applyAniso();
 buildGrid();buildRing();buildPlinth();buildBrand();
 redrawWM();
 palDirty=true;lightDirty=true;shDirty=true;pDirty=true;pickDirty=true;
@@ -8291,25 +9196,36 @@ if(!DBOK){b.innerHTML='<div class="empty">'+esc(t("noRecentStore"))+'</div>';ret
 if(!RECENTS.length){b.innerHTML='<div class="empty">'+esc(t("noRecent"))+'</div>';return}
 RECENTS.forEach(function(p){b.appendChild(projCard(p,true))});
 }
-function isFull(){return document.fullscreenElement===$("ws")||document.webkitFullscreenElement===$("ws")}
+function isFull(){return PFS||document.fullscreenElement===$("ws")||document.webkitFullscreenElement===$("ws")||document.fullscreenElement===document.documentElement||document.webkitFullscreenElement===document.documentElement}
+function setPfs(v){
+PFS=!!v;
+$("ws").classList.toggle("pfs",PFS);
+document.body.classList.toggle("pfslock",PFS);
+fsSwitch();
+}
 function toggleFull(){
 var w=$("ws");
-if(!isFull()){
+if(isFull()){
+if(PFS){setPfs(false);return}
+if(document.exitFullscreen)document.exitFullscreen();
+else if(document.webkitExitFullscreen)document.webkitExitFullscreen();
+else setPfs(false);
+return;
+}
 var fn=w.requestFullscreen||w.webkitRequestFullscreen;
 if(fn){
 try{
 var r=fn.call(w);
-if(r&&r.catch)r.catch(function(){});
-}catch(e){}
-}
-}else{
-if(document.exitFullscreen)document.exitFullscreen();
-else if(document.webkitExitFullscreen)document.webkitExitFullscreen();
-}
+if(r&&r.catch)r.catch(function(){setPfs(true)});
+}catch(e){setPfs(true)}
+setTimeout(function(){
+if(!PFS&&document.fullscreenElement!==w&&document.webkitFullscreenElement!==w)setPfs(true);
+},420);
+}else setPfs(true);
 }
 function fsSwitch(){
 var host=isFull()?$("ws"):document.body;
-["help","ov","saveDlg","toasts"].forEach(function(id){
+["help","ov","saveDlg","toasts","mnav"].forEach(function(id){
 var e=$(id);if(e&&e.parentNode!==host)host.appendChild(e);
 });
 relCap();ptrs={};gizDrag=null;mq=null;downPt=null;
@@ -8427,7 +9343,7 @@ var s=curShader();if(!s)return;
 s[k]=v;shDirty=true;pDirty=true;queueSave();
 },min,max,st,fmt||function(v){return Math.round(v*100)+"%"});
 }
-var WINS={},LAY={};
+var WINS={},LAY={},lastMobLayout=null;
 var WDEF=[
 {id:"shader",nk:"wShader",ic:"◈",w:340},
 {id:"anim",nk:"wAnim",ic:"▶",w:330},
@@ -8450,7 +9366,31 @@ var WDEF=[
 {id:"ann",nk:"wAnn",ic:"📌",w:314},
 {id:"rec",nk:"wRec",ic:"●",w:322},
 {id:"lib",nk:"wLib",ic:"🗂",w:292}];
-function isMob(){return window.innerWidth<900}
+K("wcScene","Сцена","Scene","场景");
+K("wcObjects","Объекты","Objects","对象");
+K("wcMotion","Анимация","Animation","动画");
+K("wcProjects","Проекты","Projects","项目");
+K("wcDesign","Оформление","Presentation","展示");
+var activeWindowGroup="scene";
+var WGROUPS=[
+{id:"scene",nk:"wcScene",ids:["quick","cam","env","gfx","disp","grid","cine"]},
+{id:"objects",nk:"wcObjects",ids:["insp","shader","mat","uv"]},
+{id:"motion",nk:"wcMotion",ids:["anim","shots","bake","rec"]},
+{id:"projects",nk:"wcProjects",ids:["proj","recent","lib","kit"]},
+{id:"design",nk:"wcDesign",ids:["sign","ann"]}
+];
+function syncViewportMetrics(){
+var vv=window.visualViewport;
+var h=vv&&vv.height?vv.height:(window.innerHeight||document.documentElement.clientHeight||0);
+if(h>0)document.documentElement.style.setProperty("--stage-vh",Math.round(h*100)/100+"px");
+}
+function isIOSSafari(){
+var ua=navigator.userAgent||"";
+var ios=/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==="MacIntel"&&(navigator.maxTouchPoints||0)>1);
+var safari=/Safari\//i.test(ua)&&!/(CriOS|FxiOS|EdgiOS|OPiOS|YaBrowser|DuckDuckGo)/i.test(ua);
+return ios&&safari;
+}
+function isMob(){var w=document.documentElement.clientWidth||window.innerWidth,h=window.visualViewport&&window.visualViewport.height||window.innerHeight;var coarse=(window.matchMedia&&window.matchMedia("(pointer:coarse)").matches)||(navigator.maxTouchPoints||0)>0;return coarse&&Math.min(w,h)<900}
 function topPad(){return isFull()?58:14}
 function makeWin(d){
 var cls=d.id==="shader"?" shw":d.id==="anim"?" anw":
@@ -8475,19 +9415,22 @@ bc.textContent=o.col?"▸":"▾";saveLay();
 bx.addEventListener("click",function(e){e.stopPropagation();e.preventDefault();closeWin(d.id)});
 w.addEventListener("pointerdown",function(){front(w)});
 h.addEventListener("pointerdown",function(e){
-if(e.target.tagName==="BUTTON"||isMob())return;
+if(e.target.closest("button"))return;
 front(w);
-var ws=$("ws").getBoundingClientRect(),wr=w.getBoundingClientRect();
+var parent=w.offsetParent||w.parentElement,pr=parent.getBoundingClientRect(),wr=w.getBoundingClientRect();
 var dx=e.clientX-wr.left,dy=e.clientY-wr.top;
 try{h.setPointerCapture(e.pointerId)}catch(er){}
 function mv(ev){
-w.style.left=cl(ev.clientX-ws.left-dx,0,Math.max(0,ws.width-w.offsetWidth))+"px";
-w.style.top=cl(ev.clientY-ws.top-dy,topPad(),Math.max(topPad(),ws.height-38))+"px";
+var bounds=parent.getBoundingClientRect(),minTop=isMob()?0:topPad();
+w.style.left=cl(ev.clientX-bounds.left-dx,0,Math.max(0,bounds.width-w.offsetWidth))+"px";
+w.style.top=cl(ev.clientY-bounds.top-dy,minTop,Math.max(minTop,bounds.height-w.offsetHeight))+"px";
+ev.preventDefault();
 }
 function up(){
 h.removeEventListener("pointermove",mv);
 h.removeEventListener("pointerup",up);
 h.removeEventListener("pointercancel",up);
+try{h.releasePointerCapture(e.pointerId)}catch(er){}
 saveLay();
 }
 h.addEventListener("pointermove",mv);
@@ -8578,7 +9521,13 @@ if(id==="recent")renderRecent();
 if(id==="lib")renderLib();
 }
 function closeWin(id){var o=WINS[id];if(!o)return;o.el.hidden=true;syncLaunch();saveLay()}
-function toggleWin(id){var o=WINS[id];if(!o)return;o.el.hidden?openWin(id):closeWin(id)}
+function toggleWin(id){
+var o=WINS[id];if(!o)return;
+if(o.el.hidden){
+openWin(id);
+if(isMob())setTimeout(function(){try{o.el.scrollIntoView({behavior:"smooth",block:"start"})}catch(e){}},90);
+}else closeWin(id);
+}
 function saveLay(){
 if(isMob())return;
 LAY={};
@@ -8590,7 +9539,6 @@ h:o.body.style.maxHeight?parseInt(o.body.style.maxHeight):0,open:!o.el.hidden,co
 try{localStorage.setItem(KEY+"_lay",JSON.stringify(LAY))}catch(e){}
 }
 function clampWins(){
-if(isMob())return;
 var ws=$("ws").getBoundingClientRect();
 Object.keys(WINS).forEach(function(k){
 var o=WINS[k];if(o.el.hidden)return;
@@ -8615,34 +9563,49 @@ cy[c]+=o.el.offsetHeight+10;
 });
 saveLay();toast(t("windowsArranged"),"info");
 }
+function renderWindowCatalog(target){
+if(!target)return;
+target.innerHTML="";
+var row=target.parentElement;
+if(row)row.classList.add("wc-row");
+var root=E("div","wc-root"),tabs=E("div","wc-tabs"),items=E("div","wc-items");
+root.appendChild(tabs);root.appendChild(items);target.appendChild(root);
+var group=null;
+WGROUPS.forEach(function(g){if(g.id===activeWindowGroup)group=g});
+if(!group){group=WGROUPS[0];activeWindowGroup=group.id}
+WGROUPS.forEach(function(g){
+var count=0;g.ids.forEach(function(id){if(WINS[id]&&!WINS[id].el.hidden)count++});
+var b=E("button","wc-tab"+(g.id===activeWindowGroup?" active":""));
+ b.type="button";b.setAttribute("aria-pressed",g.id===activeWindowGroup?"true":"false");
+ b.appendChild(E("span","wc-tab-name",esc(t(g.nk))));
+ if(count)b.appendChild(E("span","wc-count",String(count)));
+ b.addEventListener("click",function(){activeWindowGroup=g.id;renderWindowCatalog(target)});
+ tabs.appendChild(b);
+});
+group.ids.forEach(function(id){
+var d=null;for(var i=0;i<WDEF.length;i++)if(WDEF[i].id===id){d=WDEF[i];break}
+var o=WINS[id];if(!d||!o)return;
+var on=!o.el.hidden;
+var b=E("button","wc-item"+(on?" on":""));b.type="button";
+ b.setAttribute("aria-pressed",on?"true":"false");b.title=t(d.nk);b.setAttribute("aria-label",t(d.nk));
+ b.appendChild(E("i","wc-item-icon",esc(d.ic)));
+ b.appendChild(E("span","wc-item-name",esc(t(d.nk))));
+ b.appendChild(E("span","wc-item-state",on?"●":"＋"));
+ b.addEventListener("click",function(){toggleWin(d.id)});
+ items.appendChild(b);
+});
+}
 function syncLaunch(){
 var l=$("launch"),fb=$("fsbar"),wb=$("winBtns");
+/* One catalog only: keep the old hero launcher empty to avoid duplicate controls. */
 if(l)l.innerHTML="";
-if(fb)fb.innerHTML="";
-if(wb)wb.innerHTML="";
-WDEF.forEach(function(d){
-var o=WINS[d.id];if(!o)return;
-var on=!o.el.hidden;
-if(l){
-var b=E("button","lchip"+(on?" on":""));b.type="button";
-b.innerHTML="<i>"+d.ic+"</i>"+esc(t(d.nk));
-b.addEventListener("click",function(){toggleWin(d.id)});
-l.appendChild(b);
-}
-if(wb){
-var v=E("button","vb sm"+(on?" on":""));v.type="button";
-v.textContent=d.ic+" "+t(d.nk);
-v.addEventListener("click",function(){toggleWin(d.id)});
-wb.appendChild(v);
-}
+if(wb)renderWindowCatalog(wb);
 if(fb){
-var f=E("button","fc"+(on?" on":""));f.type="button";f.textContent=d.ic;f.title=t(d.nk);
-f.addEventListener("pointerdown",function(e){e.stopPropagation()});
-f.addEventListener("click",function(e){e.stopPropagation();e.preventDefault();toggleWin(d.id)});
-fb.appendChild(f);
-}
-});
-if(fb){
+fb.innerHTML="";
+var pb=E("button","fc fcp");pb.type="button";pb.textContent="☰ "+t("panel");pb.title=t("panel");
+pb.addEventListener("pointerdown",function(e){e.stopPropagation()});
+pb.addEventListener("click",function(e){e.stopPropagation();e.preventDefault();togglePanel()});
+fb.appendChild(pb);
 var ex=E("button","fx");ex.type="button";ex.textContent="⛶";ex.title=t("close");
 ex.addEventListener("pointerdown",function(e){e.stopPropagation()});
 ex.addEventListener("click",function(e){e.stopPropagation();e.preventDefault();toggleFull()});
@@ -8650,24 +9613,59 @@ fb.appendChild(ex);
 }
 }
 function relayout(){
-var mob=isMob();
-$("ws").classList.toggle("mob",mob);
+syncViewportMetrics();
+var mob=isMob(),changed=lastMobLayout!==null&&lastMobLayout!==mob,ws=$("ws"),vp=$("vp"),dock=$("dock"),mbar=$("mbar"),anchor=$("bkov");
+ws.classList.toggle("mob",mob);
+document.body.classList.toggle("ismob",mob);
+var ax=$("axes"),rail=document.querySelector(".rail"),bm=$("bmRow"),
+tools=$("tools"),dockbar=$("dockbar");
+if(mob&&mbar){
+if(ax)mbar.appendChild(ax);
+if(rail)mbar.appendChild(rail);
+if(bm)mbar.appendChild(bm);
+/* Keep the mobile workspace in the scene: compact overlays, no long control stack below it. */
+if(mbar)vp.appendChild(mbar);
+if(dockbar)vp.appendChild(dockbar);
+if(tools)vp.appendChild(tools);
+if(ax)ax.style.top="";
+if(bm)bm.style.top="";
+}else{
+if(ax)vp.insertBefore(ax,anchor);
+if(bm)vp.insertBefore(bm,anchor);
+if(rail)vp.insertBefore(rail,anchor);
+if(tools)vp.insertBefore(tools,anchor);
+if(dockbar)vp.insertBefore(dockbar,anchor);
+}
 Object.keys(WINS).forEach(function(k){
 var o=WINS[k];
-o.el.classList.toggle("mob",mob);
-(mob?$("dock"):$("ws")).appendChild(o.el);
-if(mob){o.el.style.left="";o.el.style.top="";o.el.style.width="";o.body.style.maxHeight="none"}
-else{
-o.el.style.width=o.def.w+"px";
-o.body.style.maxHeight=LAY[k]&&LAY[k].h?LAY[k].h+"px":"470px";
-}
+/* Floating tool windows behave like desktop windows on phones too. */
+ o.el.classList.remove("mob");
+ ws.appendChild(o.el);
+ if(mob){o.el.style.width="min( min(300px, 44vw), 270px)";o.body.style.maxHeight="min(42vh, 300px)"}
+ else{o.el.style.width=o.def.w+"px";o.body.style.maxHeight=LAY[k]&&LAY[k].h?LAY[k].h+"px":"470px";}
 });
+if(mob){
+ Object.keys(WINS).forEach(function(k){var o=WINS[k];if(o.el.hidden)return;if(LAY[k]){o.el.style.left=LAY[k].x+"px";o.el.style.top=LAY[k].y+"px"}else autoPlace(k)});
+ clampWins();
+}
 if(!mob){
 Object.keys(WINS).forEach(function(k){
+if(WINS[k].el.hidden)return;
 if(LAY[k]){WINS[k].el.style.left=LAY[k].x+"px";WINS[k].el.style.top=LAY[k].y+"px"}
+else if(changed)autoPlace(k);
 });
 clampWins();
+}else toggleMnav(false);
+lastMobLayout=mob;
+zoomUI();heightUI();placeAxes();ovDirty=true;
 }
+function toggleMnav(v){
+var m=$("mnav");if(!m)return;
+var on=v===undefined?!m.classList.contains("on"):!!v;
+if(on&&!isMob())on=false;
+m.classList.toggle("on",on);
+var b=$("hMenu");
+if(b){b.classList.toggle("on",on);b.textContent=on?"✕":"☰";b.setAttribute("aria-expanded",on?"true":"false")}
 }
 function gridTele(){
 setHtml("gridTele",'<span class="'+(S.grid?"good":"warn")+'">'+t("teleGrid")+' <b>'+
@@ -8743,6 +9741,54 @@ syncUI();saveS();queueSave();
 toast(t("lightMoved"),"info");
 }
 function saveS(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+var WIREKEYS=["wireCol","wireOp","wireW","wireBlend","wireMode","wireAngle","wireDens",
+"wireFade","wireDim","wireGlow","wireBias","wireAA","wireXray","wireHide"];
+function applyWirePreset(i){
+var PS=[
+{wireCol:"#c4b5fd",wireOp:34,wireW:1,wireBlend:0,wireMode:0,wireAngle:24,wireDens:100,wireFade:35,wireDim:22,wireGlow:0,wireBias:30,wireAA:true,wireXray:false,wireHide:true},
+{wireCol:"#0e0a1c",wireOp:74,wireW:1.2,wireBlend:1,wireMode:1,wireAngle:18,wireDens:100,wireFade:18,wireDim:0,wireGlow:0,wireBias:34,wireAA:true,wireXray:false,wireHide:true},
+{wireCol:"#e879f9",wireOp:52,wireW:1.4,wireBlend:2,wireMode:1,wireAngle:22,wireDens:80,wireFade:55,wireDim:46,wireGlow:22,wireBias:34,wireAA:true,wireXray:false,wireHide:true}];
+var src=i<3?PS[i]:null;
+WIREKEYS.forEach(function(k){S[k]=src?src[k]:DEF[k]});
+S.wire=true;
+if(S.display===12)S.display=0;
+syncUI();drawWirePv();saveS();queueSave();
+toast(t("wirePreset")+t(["wireP1","wireP2","wireP3","wireP0"][i]||"wireP0"),"ok");
+}
+function drawWirePv(){
+var c=$("wirePv");if(!c)return;
+var x=c.getContext("2d"),w=c.width,h=c.height;
+x.setTransform(1,0,0,1,0,0);
+x.globalCompositeOperation="source-over";x.globalAlpha=1;x.shadowBlur=0;
+var g=x.createLinearGradient(0,0,w,h);
+g.addColorStop(0,"#7c6ab4");g.addColorStop(.55,"#4a3a80");g.addColorStop(1,"#241a44");
+x.fillStyle=g;x.fillRect(0,0,w,h);
+x.fillStyle="rgba(0,0,0,"+(cl(S.wireDim,0,85)/100)+")";x.fillRect(0,0,w,h);
+var op=cl(S.wireOp/100,.02,1),dens=cl(S.wireDens/100,.05,1),fade=cl(S.wireFade/100,0,1);
+x.globalCompositeOperation=S.wireBlend===1?"multiply":S.wireBlend===2?"screen":S.wireBlend===3?"lighter":"source-over";
+x.strokeStyle=S.wireCol;
+x.lineWidth=cl(S.wireW*1.7,.6,7);
+x.lineJoin="round";x.lineCap="round";
+if(S.wireGlow>0){x.shadowColor=S.wireCol;x.shadowBlur=S.wireGlow/100*14}
+function hs(n){var s=Math.sin(n*12.9898+78.233)*43758.5453;return s-Math.floor(s)}
+var N=30,cols=[],rows=4,rh=(h-12)/rows,i,r;
+for(i=0;i<=N;i++){var u=i/N;cols.push(6+(w-12)*Math.pow(u,1.9))}
+for(i=0;i<N;i++){
+var u2=i/N,a=op*(1-fade*Math.pow(u2,1.4)*.9);
+if(a<.012)continue;
+x.globalAlpha=a;
+var x0=cols[i],x1=cols[i+1];
+if(hs(i)<=dens){x.beginPath();x.moveTo(x0,6);x.lineTo(x0,h-6);x.stroke()}
+for(r=0;r<rows;r++){
+var y0=6+r*rh,y1=y0+rh;
+if(hs(i*7+r*3+1)<=dens){x.beginPath();x.moveTo(x0,y0);x.lineTo(x1,y1);x.stroke()}
+if(hs(i*13+r*5+2)<=dens){x.beginPath();x.moveTo(x1,y0);x.lineTo(x0,y1);x.stroke()}
+}
+}
+x.globalAlpha=op;
+for(r=0;r<=rows;r++){var y=6+r*rh;x.beginPath();x.moveTo(6,y);x.lineTo(w-6,y);x.stroke()}
+x.globalCompositeOperation="source-over";x.globalAlpha=1;x.shadowBlur=0;
+}
 function after(k){
 if(k==="az"||k==="el"){lightDirty=true;shDirty=true}
 if(k==="soft")shDirty=true;
@@ -8847,7 +9893,7 @@ x.classList.toggle("on",x.dataset.asp===S.aspect);
 document.querySelectorAll(".ec").forEach(function(x){
 x.classList.toggle("on",x.dataset.env===S.env);
 });
-document.querySelectorAll("#langBox button,#langBox2 button").forEach(function(x){
+document.querySelectorAll("#langBox button,#langBox2 button,#langBox3 button").forEach(function(x){
 x.classList.toggle("on",x.dataset.lang===LANG);
 });
 syncStrip();updateStats();gridTele();ringTele();camTele();envTele();
@@ -10094,13 +11140,44 @@ var db=WINS.disp.body;
 eS(db,t("dispMode"),"display",DISP.map(function(d){return [d[0],t(d[1])]}),
 function(){updateStats();saveS();queueSave()});
 var dg=grp(db,t("wireGroup"));
-tS(dg,t("wireOver"),"wire",function(){updateStats();saveS()});
-tS(dg,t("showVerts"),"verts",function(){saveS()});
-sS(dg,t("vertSize"),"vertSize",1,10,1,function(v){return v+" px"},function(){saveS()});
+dg.appendChild(E("div",null,'<div class="wpv"><canvas id="wirePv" width="600" height="104"></canvas><span class="cap">'+esc(t("wirePreview"))+'</span></div>'));
+tS(dg,t("wireOver"),"wire",function(){updateStats();drawWirePv();saveS();queueSave()});
 var da2=acts(dg);
 BT(da2,t("wireOnly"),"bg",function(){S.display=12;syncUI();saveS()});
 BT(da2,t("matMode"),"bg",function(){S.display=0;S.wire=false;syncUI();saveS()});
 BT(da2,t("uvChecker"),"bg",function(){S.display=3;syncUI();saveS()});
+var wg=grp(db,t("wireLook"));
+cS(wg,t("wireColL"),"wireCol",function(){after("wireCol")});
+var wsw=E("div","wsw");
+["#c4b5fd","#ffffff","#8b5cf6","#e879f9","#22d3ee","#a3e635","#fbbf24","#0b0714"].forEach(function(h){
+var b=E("button");b.type="button";b.style.background=h;b.title=h;b.setAttribute("aria-label",h);
+b.addEventListener("click",function(){S.wireCol=h;after("wireCol");syncUI()});
+wsw.appendChild(b);
+});
+wg.appendChild(wsw);
+sS(wg,t("wireOpL"),"wireOp",2,100,1,function(v){return v+"%"},function(){after("wireOp")});
+sS(wg,t("wireWL"),"wireW",.5,4,.1,function(v){return v.toFixed(1)+" px"},function(){after("wireW")});
+eS(wg,t("wireBlendL"),"wireBlend",[[0,t("wireB0")],[1,t("wireB1")],[2,t("wireB2")],[3,t("wireB3")]],function(){after("wireBlend")});
+eS(wg,t("wireModeL"),"wireMode",[[0,t("wireM0")],[1,t("wireM1")],[2,t("wireM2")]],function(){after("wireMode")});
+sS(wg,t("wireAngleL"),"wireAngle",1,90,1,function(v){return v+"°"},function(){after("wireAngle")});
+sS(wg,t("wireDensL"),"wireDens",5,100,1,function(v){return v+"%"},function(){after("wireDens")});
+sS(wg,t("wireFadeL"),"wireFade",0,100,1,function(v){return v+"%"},function(){after("wireFade")});
+sS(wg,t("wireDimL"),"wireDim",0,85,1,function(v){return v+"%"},function(){after("wireDim")});
+sS(wg,t("wireGlowL"),"wireGlow",0,100,1,function(v){return v+"%"},function(){after("wireGlow")});
+sS(wg,t("wireBiasL"),"wireBias",0,100,1,function(v){return String(v)},function(){after("wireBias")});
+tS(wg,t("wireAAL"),"wireAA",function(){after("wireAA")});
+tS(wg,t("wireXrayL"),"wireXray",function(){after("wireXray")});
+tS(wg,t("wireHideL"),"wireHide",function(){after("wireHide")});
+note(wg,t("wireNote"),"g");
+var wpa=acts(wg);
+BT(wpa,t("wireP1"),"bp",function(){applyWirePreset(0)});
+BT(wpa,t("wireP2"),"bg",function(){applyWirePreset(1)});
+BT(wpa,t("wireP3"),"b8",function(){applyWirePreset(2)});
+BT(wpa,t("wireP0"),"bw",function(){applyWirePreset(3)});
+var dvw=grp(db,t("wireVerts"));
+tS(dvw,t("showVerts"),"verts",function(){saveS()});
+sS(dvw,t("vertSize"),"vertSize",1,10,1,function(v){return v+" px"},function(){saveS()});
+reg(drawWirePv);
 var dg2=grp(db,t("shadeGroup"));
 tS(dg2,t("flatShade"),"flat",function(){saveS()});
 tS(dg2,t("cullBack"),"cull",function(){saveS()});
@@ -10368,7 +11445,7 @@ cards:[{ic:"🎚",t:"h_gfx_c1t",rows:[1,4]},
 cards:[{ic:"🔤",t:"h_lang_c1t",rows:[1,5],cls:"c"},
 {ic:"🔒",t:"h_lang_c2t",p:"h_lang_c2p",cls:"l"}],
 note:{k:"h_lang_n1",c:"g",ic:"💾"}},
-{id:"faq",ic:"🛠",hb:"hbFaq",faq:16}]}];
+{id:"faq",ic:"🛠",hb:"hbFaq",faq:18}]}];
 function kb(x){return "<kbd>"+esc(x)+"</kbd>"}
 function hRows(id,a,b){
 var h='<table class="kt">';
@@ -10584,6 +11661,10 @@ zoomUI();heightUI();placeAxes();ovDirty=true;
 window.addEventListener("beforeunload",function(){
 if(DBOK&&S.autosave&&!RESTORING){try{saveSession()}catch(e){}}
 });
+window.addEventListener("pageshow",function(){
+syncViewportMetrics();
+setTimeout(function(){relayout();if(rec.phase==="idle"){W=0;H=0}if(ok)sizeCanvas();},80);
+});
 if(window.ResizeObserver){
 new ResizeObserver(function(){
 if(rec.phase==="idle"){W=0;H=0}
@@ -10592,6 +11673,61 @@ placeAxes();ovDirty=true;
 new ResizeObserver(function(){placeAxes()}).observe($("hud"));
 }
 if(!recOK()){var bs=$("bRecStart");if(bs)bs.disabled=true}
+$("hMenu").addEventListener("click",function(e){e.stopPropagation();toggleMnav()});
+$("mShader").addEventListener("click",function(){toggleMnav(false);openWin("shader")});
+$("mAnim").addEventListener("click",function(){toggleMnav(false);openWin("anim")});
+$("mProj").addEventListener("click",function(){toggleMnav(false);toggleWin("proj")});
+$("mKit").addEventListener("click",function(){toggleMnav(false);openWin("kit")});
+$("mHelp").addEventListener("click",function(){toggleMnav(false);openHelp()});
+$("mFull").addEventListener("click",function(){toggleMnav(false);toggleFull()});
+document.addEventListener("pointerdown",function(e){
+var m=$("mnav");
+if(!m||!m.classList.contains("on"))return;
+if(m.contains(e.target)||e.target===$("hMenu"))return;
+toggleMnav(false);
+},true);
+["gesturestart","gesturechange","gestureend"].forEach(function(ev){
+$("vp").addEventListener(ev,function(e){e.preventDefault()},{passive:false});
+});
+function refreshAfterViewportChange(){
+  syncViewportMetrics();
+  relayout();
+  if(rec.phase==="idle"){W=0;H=0}
+  zoomUI();heightUI();placeAxes();ovDirty=true;
+  if(ok){sizeCanvas();drawAxes();drawOverlay();}
+}
+function settleOrientationLayout(){
+  /* Mobile browsers report intermediate viewport sizes during rotation; settle the 16:9 stage after layout. */
+  [0,100,260,520].forEach(function(ms){setTimeout(function(){
+    refreshAfterViewportChange();
+    if(ok){W=0;H=0;sizeCanvas();renderScene(simT,LIVE,false);drawAxes();drawOverlay();}
+  },ms)});
+}
+function leavePhoneFullscreenInPortrait(){
+  if(!((navigator.maxTouchPoints||0)>0||(window.matchMedia&&window.matchMedia("(pointer:coarse)").matches)))return;
+  var w=window.innerWidth||document.documentElement.clientWidth,h=window.innerHeight||document.documentElement.clientHeight;
+  var portrait=(screen.orientation&&/portrait/i.test(screen.orientation.type))||w<h;
+  if(!portrait)return;
+  try{if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock()}catch(e){}
+  if(document.fullscreenElement||document.webkitFullscreenElement){
+    try{if(document.exitFullscreen)document.exitFullscreen();else if(document.webkitExitFullscreen)document.webkitExitFullscreen()}catch(e){}
+  }
+  if(PFS)setPfs(false);
+  setTimeout(refreshAfterViewportChange,120);setTimeout(refreshAfterViewportChange,360);
+}
+window.addEventListener("orientationchange",function(){setTimeout(leavePhoneFullscreenInPortrait,120);settleOrientationLayout()});
+window.addEventListener("fullscreenchange",function(){setTimeout(refreshAfterViewportChange,80);setTimeout(refreshAfterViewportChange,300)});
+window.addEventListener("webkitfullscreenchange",function(){setTimeout(refreshAfterViewportChange,80);setTimeout(refreshAfterViewportChange,300)});
+window.addEventListener("resize",function(){setTimeout(leavePhoneFullscreenInPortrait,160)});
+if(window.visualViewport){
+window.visualViewport.addEventListener("resize",function(){
+syncViewportMetrics();
+if(rec.phase==="idle"){W=0;H=0}
+if(isMob())relayout();
+placeAxes();ovDirty=true;
+});
+window.visualViewport.addEventListener("scroll",function(){syncViewportMetrics()},{passive:true});
+}
 }
 SHDEF.forEach(function(d){newShader(d)});
 try{
@@ -10616,7 +11752,10 @@ S[k]=typeof p[k]==="string"?p[k].slice(0,90):p[k];
 ["bkQ",12,48],["shot",1920,3840],["uvUnderOp",10,100],["zoom",25,400],["ghost",10,100],
 ["vertSize",1,10],["envInt",0,250],["kitTurn",6,120],["kitWire",4,60],["kitVert",6,120],
 ["kitFrames",12,96],["bkMax",5,120],["recentMax",3,30],["animSpeed",10,300],
-["animTime",0,3600]].forEach(function(r){S[r[0]]=cl(S[r[0]],r[1],r[2])});
+["animTime",0,3600],["wireOp",2,100],["wireW",.5,4],["wireAngle",1,90],["wireDens",5,100],
+["wireFade",0,100],["wireDim",0,85],["wireGlow",0,100],["wireBias",0,100]].forEach(function(r){S[r[0]]=cl(S[r[0]],r[1],r[2])});
+S.wireMode=cl(Math.round(S.wireMode),0,2);
+S.wireBlend=cl(Math.round(S.wireBlend),0,3);
 S.display=cl(Math.round(S.display),0,12);
 S.aa=cl(Math.round(S.aa),0,4);
 S.count=Math.round(cl(S.count,1,24));
@@ -10648,12 +11787,34 @@ if(!/^#[0-9a-f]{6}$/i.test(S[k]))S[k]=DEF[k];
 S.edit=false;S.fade=0;S.animPlaying=false;
 }
 }catch(e){}
+// На смартфонах сохраняем киноформат. Safari iOS получает облегчённый
+// WebGL-профиль, чтобы не перегружать графический процессор при старте.
+if(isMob()){
+  S.panelOpen=false;
+  S.aspect="2.39:1";
+  if(isIOSSafari()){
+    var safariProfile=PROF.filter(function(x){return x.id==="bal"})[0];
+    if(safariProfile)Object.keys(safariProfile.v).forEach(function(k){S[k]=safariProfile.v[k]});
+    S.prof="bal";
+    S.qual=.85;S.dpr=1.25;S.aa=1;S.aniso=4;S.shadowRes=1024;
+    S.part=40;S.refl=32;S.dof=false;S.fpsCap=30;S.autoQ=true;
+  }else{
+    var mobileMaxProfile=PROF.filter(function(x){return x.id==="max"})[0];
+    if(mobileMaxProfile)Object.keys(mobileMaxProfile.v).forEach(function(k){S[k]=mobileMaxProfile.v[k]});
+    S.prof="max";
+    S.autoQ=false;
+  }
+  liveScale=1;
+  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+}
 LANG=LANGS.indexOf(S.lang)>=0?S.lang:"ru";
 if(!shById(S.shPreset)&&SHADERS.length)S.shPreset=SHADERS[0].id;
 try{
 var lraw=localStorage.getItem(KEY+"_lay");
 if(lraw)LAY=JSON.parse(lraw)||{};
 }catch(e){}
+if(isMob())LAY={};
+syncViewportMetrics();
 buildWindows();bindUI();bindInput();applyStatic();
 renderBM();renderShots();renderAnn();renderProjects();renderRecent();
 renderShader();renderAnim();renderReport();renderQuick();
@@ -10667,13 +11828,15 @@ applyAniso();
 cam.tph=basePh();cam.ph=cam.tph;
 relayout();
 if(!Object.keys(LAY).length){
+if(!isMob()){
 openWin("lib",true);openWin("quick",true);
 var wsr=$("ws").getBoundingClientRect();
 WINS.lib.el.style.left="14px";WINS.lib.el.style.top=topPad()+"px";
 WINS.quick.el.style.left=Math.max(14,wsr.width-WINS.quick.el.offsetWidth-14)+"px";
 WINS.quick.el.style.top=topPad()+"px";
 clampWins();saveLay();
-}else WDEF.forEach(function(d){
+}
+}else if(!isMob()) WDEF.forEach(function(d){
 var L=LAY[d.id];
 if(L&&L.open&&!(d.id==="insp"&&!S.edit)&&d.id!=="proj"&&d.id!=="recent"){
 openWin(d.id,true);
@@ -10683,6 +11846,7 @@ WINS[d.id].el.querySelector(".wh button").textContent="▸";
 }
 }
 });
+if(isMob())S.panelOpen=false;
 $("tools").hidden=!S.panelOpen;
 $("editTools").hidden=!S.edit;
 syncLaunch();syncUI();sizeCanvas();redrawWM();recUI();bkUI();
@@ -10710,6 +11874,33 @@ $("fatal").hidden=false;
 setTxt("fatalTxt",t("engineFail")+(e.message||""));
 }
 }else{relayout();syncUI()}
+})();
+</script>
+<script>
+(function(){
+  var coarse=window.matchMedia&&window.matchMedia('(pointer:coarse)').matches;
+  var mobile=(coarse||(navigator.maxTouchPoints||0)>0)&&Math.min(window.innerWidth||9999,window.innerHeight||9999)<900;
+  var ua=navigator.userAgent||"";
+  var iosSafari=(/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==="MacIntel"&&(navigator.maxTouchPoints||0)>1))&&/Safari\//i.test(ua)&&!/(CriOS|FxiOS|EdgiOS|OPiOS|YaBrowser|DuckDuckGo)/i.test(ua);
+  if(!mobile)return;
+  var layer=document.getElementById('phoneWelcome'),btn=document.getElementById('pwContinue'),status=document.getElementById('pwStatus');
+  if(!layer||!btn)return;
+  try{if(sessionStorage.getItem('stagePhoneWelcomeDone')==='1')return;}catch(e){}
+  layer.classList.add('show');
+  btn.addEventListener('click',async function(){
+    btn.disabled=true;btn.textContent='Подготовка…';
+    var locked=false;
+    try{
+      var root=document.documentElement;
+      if(!iosSafari&&root.requestFullscreen){await root.requestFullscreen();}
+      if(!iosSafari&&screen.orientation&&screen.orientation.lock){await screen.orientation.lock('landscape');locked=true;}
+    }catch(e){/* Fullscreen/orientation lock is restricted in some mobile browsers. */}
+    if(!locked&&status)status.textContent='Поверните телефон горизонтально — интерфейс автоматически перестроится.';
+    layer.classList.remove('show');
+    try{sessionStorage.setItem('stagePhoneWelcomeDone','1')}catch(e){}
+    btn.disabled=false;btn.textContent='Продолжить';
+    setTimeout(function(){window.dispatchEvent(new Event('resize'));},120);
+  },{once:true});
 })();
 </script>
 </body>
